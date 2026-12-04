@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Slovenian Tarok rules for 3 players</title>
+<meta name="description" content="Slovenian Tarok (Tarock) rules for 3 players in English, with bidding, talon, contracts, bonuses, kontras, radelci and Klop, and the common variants with their sources.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://jratschat.github.io/rules/slovenian-tarok/">
+
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "Slovenian Tarok rules for 3 players",
+ "url": "https://jratschat.github.io/rules/slovenian-tarok/",
+ "about": {
+  "@type": "Game",
+  "name": "Slovenian Tarok",
+  "numberOfPlayers": {
+   "@type": "QuantitativeValue",
+   "minValue": 3,
+   "maxValue": 3
+  }
+ },
+ "author": {
+  "@type": "Person",
+  "name": "Jonathan Ratschat",
+  "url": "https://jratschat.github.io/"
+ },
+ "isPartOf": {
+  "@type": "WebSite",
+  "name": "Jonathan Ratschat",
+  "url": "https://jratschat.github.io/"
+ },
+ "description": "Slovenian Tarok (Tarock) rules for 3 players in English, with bidding, talon, contracts, bonuses, kontras, radelci and Klop, and the common variants with their sources.",
+ "dateModified": "2026-10-27"
+}
+</script>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Jonathan Ratschat">
+<meta property="og:title" content="Slovenian Tarok rules for 3 players">
+<meta property="og:description" content="Slovenian Tarok (Tarock) rules for 3 players in English, with bidding, talon, contracts, bonuses, kontras, radelci and Klop, and the common variants with their sources.">
+<meta property="og:url" content="https://jratschat.github.io/rules/slovenian-tarok/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%238a2f1c%22/%3E%3Ctext%20x%3D%2232%22%20y%3D%2247%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fbfaf7%22%20font-size%3D%2240%22%20font-weight%3D%22800%22%20font-family%3D%22system-ui%2C-apple-system%2CSegoe%20UI%2CRoboto%2CHelvetica%2CArial%2Csans-serif%22%20letter-spacing%3D%22-2%22%3EJR%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../style.css?v=7a8a9133d1">
+
+</head>
+<body>
+<p class="preview">Preview of a change, not the live site.</p>
+<header>
+<p class="crumb"><a href="../../">← Jonathan Ratschat</a> · <a href="../../#traditional-games">For traditional games</a></p>
+<p class="kicker">Traditional game</p>
+<h1>Slovenian Tarok</h1>
+<p class="intro">Slovenian Tarok is a traditional card game, not one of my designs. This is my write-up of its rules, written to be easy to follow, with a player reference. I tried to be thorough, but I can make mistakes too. If you spot one, please let me know.</p>
+<dl class="stats"><div><dt>Players</dt><dd>3</dd></div><div class="need"><dt>You need</dt><dd>A 54-card Tarock deck</dd></div></dl>
+<div class="files-in"><p class="mini-label">Downloads</p><ul class="chips"><li><a href="slovenian-tarok_rules.pdf" data-goatcounter-click="rules/slovenian-tarok/rules" target="_blank" rel="noopener"><span class="tag">PDF</span>Rules</a></li></ul><p class="chips-note">The rules PDF also has the player reference.</p></div>
+<p class="version">Rules version 0.17, updated <time datetime="2026-10-27">27 Oct 2026</time></p>
+</header>
+<main>
+<nav class="toc" id="contents" aria-label="Contents"><h2>Contents</h2><ol><li><a href="#concept">Concept</a></li><li><a href="#setup">Setup</a></li><li><a href="#deal">Deal</a></li><li><a href="#a-deal-at-a-glance">A Deal at a Glance</a></li><li><a href="#cards">Cards</a></li><li><a href="#bidding">Bidding</a></li><li><a href="#contracts">Contracts</a></li><li><a href="#talon">Talon</a></li><li><a href="#announcements">Announcements</a></li><li><a href="#bonuses">Bonuses</a></li><li><a href="#trick-play">Trick Play</a></li><li><a href="#mondfang">Mondfang</a></li><li><a href="#scoring">Scoring</a></li><li><a href="#radelci">Radelci</a></li><li><a href="#klop">Klop</a></li><li><a href="#end-of-the-session">End of the Session</a></li><li><a href="#mistakes">Mistakes</a></li><li><a href="#common-variants">Common Variants</a></li><li><a href="#sources-and-credits">Sources and Credits</a></li></ol><p class="toc-more"><a href="#downloads">Downloads</a></p></nav><article class="rules"><section id="concept" class="level1 unnumbered">
+<h2 class="unnumbered"><a class="self" href="#concept">Concept</a></h2>
+<p>These rules cover the three-player form of Slovenian Tarok. In each deal, players bid for the right to choose the contract. The winner of the bidding is the <strong>declarer</strong> and plays alone against the other two, the <strong>defenders</strong>. Declarer and the defenders are the two <strong>sides</strong>.</p>
+<p>In most contracts, declarer tries to take at least 36 of the 70 card points in tricks. Other contracts ask declarer to take no tricks or all of them. Both sides can also score <strong>bonuses</strong> for feats, such as winning the last trick with the lowest tarok. If nobody else bids, Forehand may choose <strong>Klop</strong>, in which everyone tries to take as few card points as possible.</p>
+<p>Usually only declarer scores. At the end of the session, the player with the highest score wins.</p>
+</section>
+<section id="setup" class="level1 unnumbered">
+<h2 class="unnumbered"><a class="self" href="#setup">Setup</a></h2>
+<p><strong>Players:</strong> 3.</p>
+<p><strong>Cards:</strong> A 54-card Tarock deck, the same deck as for Austrian Tarock: 22 taroks and 32 suit cards.</p>
+<p><strong>Scoring:</strong> Pen and paper, one column per player.</p>
+<p><strong>Direction:</strong> Dealing, bidding, and play go to the right (anticlockwise).</p>
+<p><strong>Dealer:</strong> Choose the first dealer at random. After each deal, the player to the dealer’s right deals next.</p>
+<p><strong>Forehand:</strong> The player to the dealer’s right. Forehand has the highest priority in the bidding and leads the first trick in most contracts.</p>
+</section>
+<section id="deal" class="level1 unnumbered">
+<h2 class="unnumbered"><a class="self" href="#deal">Deal</a></h2>
+<p>The dealer shuffles the cards well. The player to the dealer’s left cuts them at least once. If they think the cards are not well shuffled, they may cut again, up to three more times. The dealer places the top <strong>6 cards</strong> face down in the middle as the <strong>talon</strong>. Nobody may change the order of the talon cards. Then the dealer deals packets of 8 cards, starting with Forehand, until each player has <strong>16 cards</strong>.</p>
+<p>A player who has <strong>no taroks</strong> must show their hand. All cards are shuffled, and the same dealer deals again. After a dealing mistake, the same dealer also deals again.</p>
+</section>
+<section id="a-deal-at-a-glance" class="level1 unnumbered">
+<h2 class="unnumbered"><a class="self" href="#a-deal-at-a-glance">A Deal at a Glance</a></h2>
+<p>Each deal follows these steps. The sections below explain each one.</p>
+<ol>
+<li><p><strong>Deal:</strong> Shuffle and cut. Then 6 cards face down as the talon and 16 cards to each player, in two packets of 8.</p></li>
+<li><p><strong>Bidding:</strong> Forehand opens with Three. Bid higher, hold an equal bid if you have higher priority, or pass.</p></li>
+<li><p><strong>Talon:</strong> In Three, Two, and One, declarer takes 3, 2, or 1 talon cards and discards as many.</p></li>
+<li><p><strong>Announcements:</strong> Bonuses and kontras, starting with declarer.</p></li>
+<li><p><strong>Tricks:</strong> Follow suit, otherwise play a tarok. Forehand leads, but from Beggar upward declarer leads.</p></li>
+<li><p><strong>Scoring:</strong> Only declarer scores, except in Klop, Mondfang, and Mistakes.</p></li>
+</ol>
+</section>
+<section id="cards" class="level1 unnumbered">
+<h2 class="unnumbered"><a class="self" href="#cards">Cards</a></h2>
+<p><strong>Taroks:</strong> The 22 taroks are permanent trumps. The <strong>Škis</strong> has no number and is the highest. Below it, the taroks rank from XXI, the <strong>Mond</strong>, down to I, the <strong>Pagat</strong>. Together, the Škis, the Mond, and the Pagat are the <strong>trula</strong>.</p>
+<p><strong>Suits:</strong> Clubs and spades are the black suits, hearts and diamonds the red suits. Each suit has four court cards (King, Queen, Knight, Jack) and four pip cards. From high to low, the cards rank:</p>
+<ul>
+<li><p>Black suits: King, Queen, Knight, Jack, 10, 9, 8, 7.</p></li>
+<li><p>Red suits: King, Queen, Knight, Jack, 1, 2, 3, 4.</p></li>
+</ul>
+<p>In the red suits, the 1 is the highest pip card. Any tarok beats any suit card.</p>
+<div id="tab:points">
+<table tabindex="0">
+<caption><span class="label">Table 1.</span> Card points</caption>
+<thead>
+<tr>
+<th style="text-align: left;">Card</th>
+<th style="text-align: right;">Card points</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Škis, Mond, Pagat (the trula)</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td style="text-align: left;">King</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td style="text-align: left;">Queen</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td style="text-align: left;">Knight</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td style="text-align: left;">Jack</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td style="text-align: left;">Any other card</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td style="text-align: left;">Whole deck, counted in groups of three</td>
+<td style="text-align: right;">70</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>Counting:</strong> After the last trick, each side counts the card points in its tricks (Table <a href="#tab:points" data-reference-type="ref" data-reference="tab:points">1</a>). In Klop, each player counts. Talon cards that a side received count as part of its tricks. Count the cards in groups of three. Each group is worth the sum of its card points minus 2. If 1 or 2 cards are left over, they are worth their sum minus 1. The two sides always have 70 card points together, so you only need to count one pile.</p>
+<p><strong>Examples:</strong></p>
+<ul>
+<li><p>A King, a Queen, and the VII: 5 + 4 + 1 <span class="math inline">−</span> 2 = 8.</p></li>
+<li><p>Three pip cards: 1 + 1 + 1 <span class="math inline">−</span> 2 = 1.</p></li>
+<li><p>A Knight and a 9 left over: 3 + 1 <span class="math inline">−</span> 1 = 3.</p></li>
+</ul>
+<p><strong>Quick count:</strong> You can also count each card at its card points minus <span class="math">⅔</span>. A King or a trula card is then worth <span class="math">4⅓</span>, a Queen <span class="math">3⅓</span>, a Knight <span class="math">2⅓</span>, a Jack <span class="math">1⅓</span>, and any other card <span class="math">⅓</span>. Add up the pile and round to a whole number, <span class="math">⅓</span> down and <span class="math">⅔</span> up. The result is always the same as counting in groups of three. A Knight and a 9 give <span class="math">2⅓</span> + <span class="math">⅓</span> = <span class="math">2⅔</span>, which rounds up to 3.</p>
+</section>
+<section id="bidding" class="level1 unnumbered">
+<h2 class="unnumbered"><a class="self" href="#bidding">Bidding</a></h2>
+<p>Bidding decides the declarer and the contract. Table <a href="#tab:contracts" data-reference-type="ref" data-reference="tab:contracts">2</a> lists the contracts from lowest to highest.</p>
+<p><strong>Priority:</strong> Forehand has the highest priority, then the player to Forehand’s right. The dealer has the lowest priority.</p>
+<p><strong>Order:</strong> Forehand speaks first, then the player to Forehand’s right, then the dealer. The bidding goes on around the table in this order.</p>
+<p><strong>Compulsory Three:</strong> Forehand’s first bid is always Three. Nobody else may bid Three, so the lowest bid for the other players is Two. Slovenian players call this rule <em>obvezna tri</em> or <em>obvezna trojka</em>.</p>
+<p><strong>Your turn:</strong> Do one of the following:</p>
+<ul>
+<li><p><strong>Bid</strong> a higher contract than the current bid.</p></li>
+<li><p><strong>Hold</strong> by naming the same contract as the current bid. You may only hold if you have higher priority than the player who made that bid.</p></li>
+<li><p><strong>Pass</strong>. You are then out of the bidding for this deal.</p></li>
+</ul>
+<p><strong>End:</strong> When all players but one have passed, the remaining player becomes <strong>declarer</strong> and plays the contract they named last.</p>
+<p><strong>Forehand’s choice:</strong> If both other players pass on their first turn, Forehand plays Three, names a higher contract, or chooses <strong>Klop</strong>. Nobody else can ever choose Klop.</p>
+<p><strong>Example:</strong> Seated to the right, A is Forehand, then B, then C, who dealt. A opens with Three. B bids Two. C bids One, because B has priority over C. A holds One. B passes instead of bidding Beggar. C passes too, so A plays One.</p>
+<div id="tab:contracts">
+<table tabindex="0">
+<caption><span class="label">Table 2.</span> Contracts, from lowest to highest</caption>
+<thead>
+<tr>
+<th style="text-align: left;">Contract</th>
+<th style="text-align: right;">Value</th>
+<th style="text-align: left;">Goal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Klop</strong><br />
+<span><em>klop</em></span></td>
+<td style="text-align: right;">see Klop</td>
+<td style="text-align: left;">Everyone alone. Fewest card points.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Three</strong><br />
+<span><em>tri</em></span></td>
+<td style="text-align: right;">10 + diff.</td>
+<td style="text-align: left;">3 talon cards. 36+ card points.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Two</strong><br />
+<span><em>dve</em></span></td>
+<td style="text-align: right;">20 + diff.</td>
+<td style="text-align: left;">2 talon cards. 36+ card points.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>One</strong><br />
+<span><em>ena</em></span></td>
+<td style="text-align: right;">30 + diff.</td>
+<td style="text-align: left;">1 talon card. 36+ card points.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Beggar</strong><br />
+<span><em>berač</em></span></td>
+<td style="text-align: right;">70</td>
+<td style="text-align: left;">No tricks.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Solo Without</strong><br />
+<span><em>solo brez</em></span></td>
+<td style="text-align: right;">80</td>
+<td style="text-align: left;">No talon. 36+ card points.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Valat</strong><br />
+<span><em>valat</em></span></td>
+<td style="text-align: right;">500</td>
+<td style="text-align: left;">All tricks.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="contracts" class="level1 unnumbered">
+<h2 class="unnumbered"><a class="self" href="#contracts">Contracts</a></h2>
+<p><strong>Normal contracts:</strong> Three, Two, and One. Declarer uses the talon and needs <strong>at least 36</strong> card points. Only the normal contracts have a <strong>difference</strong> and <strong>bonuses</strong> (see Scoring and Bonuses).</p>
+<p><strong>Beggar:</strong> Declarer must not win a single trick. The rules for negative contracts apply (see Trick Play). As soon as declarer wins a trick, Beggar is lost and play can stop.</p>
+<p><strong>Solo Without:</strong> Declarer plays without the talon and needs at least 36 card points.</p>
+<p><strong>Valat:</strong> Declarer must win every trick.</p>
+</section>
+<section id="talon" class="level1 unnumbered">
+<h2 class="unnumbered"><a class="self" href="#talon">Talon</a></h2>
+<p><strong>Normal contracts:</strong> The talon is turned face up in its order and split into groups: two groups of 3 cards in Three, three groups of 2 in Two, and six single cards in One. Declarer takes one group into their hand.</p>
+<p><strong>Discard:</strong> Declarer then discards as many cards as they took, face down onto their trick pile. These cards count for declarer. You may not discard Kings or trula cards. You may discard other taroks, but you must show them.</p>
+<p><strong>The rest of the talon</strong> belongs to the defenders and counts as part of their tricks.</p>
+<p><strong>Other contracts:</strong> From Beggar upward, nobody looks at the talon. It counts for the defenders. In Klop, the talon cards are gifts (see Klop).</p>
+</section>
+<section id="announcements" class="level1 unnumbered">
+<h2 class="unnumbered"><a class="self" href="#announcements">Announcements</a></h2>
+<p>After the talon exchange, or right after the bidding in contracts without one, there is a round of <strong>announcements</strong>. Declarer starts, then it goes to the right. On your turn, make as many announcements as you like, or pass. The round ends when all three players pass in a row, or when the other two players both pass after an announcement.</p>
+<p><strong>Bonuses:</strong> In the normal contracts, you may announce bonuses for your side (see Bonuses). You may announce the Trula or the Kings without holding the cards.</p>
+<p><strong>Kontra:</strong> In every contract except Klop, a defender may say <strong>Kontra</strong> to the contract. This doubles the contract value and the difference. Declarer may answer <strong>Re</strong> (<span class="math inline">×</span>4), then the defenders <strong>Sub</strong> (<span class="math inline">×</span>8), and then declarer <strong>Mort</strong> (<span class="math inline">×</span>16).</p>
+<p>An announced bonus can be kontra’d in the same way by the other side. Always name what you kontra, for example “Kontra to the Trula”.</p>
+</section>
+<section id="bonuses" class="level1 unnumbered">
+<h2 class="unnumbered"><a class="self" href="#bonuses">Bonuses</a></h2>
+<p>Bonuses exist only in the normal contracts. Table <a href="#tab:bonuses" data-reference-type="ref" data-reference="tab:bonuses">3</a> lists them. Each bonus scores its <strong>silent</strong> value if nobody announced it, or its <strong>announced</strong> value if someone did.</p>
+<div id="tab:bonuses">
+<table tabindex="0">
+<caption><span class="label">Table 3.</span> Bonuses</caption>
+<thead>
+<tr>
+<th style="text-align: left;">Bonus</th>
+<th style="text-align: left;">Feat</th>
+<th style="text-align: right;">Silent</th>
+<th style="text-align: right;">Announced</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Trula</td>
+<td style="text-align: left;">One side takes Škis, Mond, and Pagat.</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">20</td>
+</tr>
+<tr>
+<td style="text-align: left;">Kings</td>
+<td style="text-align: left;">One side takes all four Kings.</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">20</td>
+</tr>
+<tr>
+<td style="text-align: left;">Pagat Ultimo</td>
+<td style="text-align: left;">The Pagat wins the last trick.</td>
+<td style="text-align: right;">25</td>
+<td style="text-align: right;">50</td>
+</tr>
+<tr>
+<td style="text-align: left;">Valat</td>
+<td style="text-align: left;">One side wins all 16 tricks.</td>
+<td style="text-align: right;">250</td>
+<td style="text-align: right;">500</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>Who may announce:</strong> Anyone may announce the Trula, the Kings, and Valat. Only the holder of the Pagat may announce Pagat Ultimo.</p>
+<p><strong>Silent Pagat Ultimo:</strong> It only counts if the Pagat is played to the last trick. It scores for the Pagat’s side if the Pagat wins that trick, and against that side if not, even if the other defender wins the trick.</p>
+<p><strong>Announced bonuses:</strong> If the side achieves the feat, it scores the announced value. If not, it loses that value.</p>
+<p><strong>Ultimo duty:</strong> After announcing Pagat Ultimo, keep the Pagat until the last trick whenever the rules of play allow. If you have to play it earlier, the Ultimo fails.</p>
+<p><strong>Valat:</strong> A Valat replaces all other scores of the deal: contract, difference, and bonuses. An announced Valat cancels all other announcements, so the Pagat is no longer bound to the last trick.</p>
+</section>
+<section id="trick-play" class="level1 unnumbered">
+<h2 class="unnumbered"><a class="self" href="#trick-play">Trick Play</a></h2>
+<p><strong>First lead:</strong> In Klop and the normal contracts, Forehand leads to the first trick. From Beggar upward, declarer leads.</p>
+<p><strong>Following:</strong> Play goes to the right. You must play a card of the led suit if you can. If you can’t, you must play a tarok. If you have neither, play any card. When a tarok is led, you must play a tarok if you can.</p>
+<p><strong>Winning:</strong> The highest tarok in the trick wins. If the trick has no tarok, the highest card of the led suit wins. The winner leads the next trick.</p>
+<p><strong>No duty to beat:</strong> Except in the negative contracts, you never have to beat the cards already played.</p>
+<p><strong>Emperor’s Trick:</strong> If the Škis, the Mond, and the Pagat are all played to the same trick, the Pagat wins it.</p>
+<p><strong>Negative contracts:</strong> In Klop and Beggar, two more rules apply to all players:</p>
+<ol>
+<li><p>If one of your legal cards beats the trick so far, you must play such a card.</p></li>
+<li><p>You may only play the Pagat when it is your last legal card, or when it is your only card that beats the trick (an Emperor’s Trick).</p></li>
+</ol>
+<p><strong>Trick piles:</strong> Declarer keeps one trick pile, and the defenders share one.</p>
+</section>
+<section id="mondfang" class="level1 unnumbered">
+<h2 class="unnumbered"><a class="self" href="#mondfang">Mondfang</a></h2>
+<p>In the normal contracts, a player whose Mond is captured scores <strong><span class="math inline">−</span>21</strong>. The Mond is captured when the Škis is played to the same trick, even by the other defender. This includes an Emperor’s Trick.</p>
+<p>In the normal contracts, declarer also scores <span class="math inline">−</span>21 if they leave the Mond in the talon.</p>
+<p>Mondfang only counts for the player who lost the Mond. Kontras and radelci never double it.</p>
+</section>
+<section id="scoring" class="level1 unnumbered">
+<h2 class="unnumbered"><a class="self" href="#scoring">Scoring</a></h2>
+<p>Only declarer scores. The exceptions are Klop, Mondfang, and Mistakes. Write each player’s running total in their column.</p>
+<p><strong>Contract:</strong> If declarer wins, they score the contract value. If declarer loses, they score minus that value.</p>
+<p><strong>Difference:</strong> In the normal contracts, the <strong>difference</strong> increases the win or the loss. It is declarer’s card points minus 35. With 44 card points, declarer wins by 9. With 35, declarer loses by 0. With 24, declarer loses by 11.</p>
+<p><strong>Bonuses:</strong> Add each bonus that declarer achieves and each announced bonus that the defenders fail. Subtract each bonus that the defenders achieve and each announced bonus that declarer fails.</p>
+<p><strong>Kontra:</strong> A kontra multiplies only what it was said to, either the contract (value and difference) or one bonus.</p>
+<p><strong>Radelc:</strong> If declarer has a radelc, double declarer’s whole score (see Radelci).</p>
+<p><strong>Example:</strong> A plays Two. B says Kontra to the contract. A takes 41 card points and all four Kings, while B and C take the trula. The contract scores (20 + 6) <span class="math inline">×</span> 2 = 52. The Kings add 10 and the Trula subtracts 10, so A scores 52. A has a radelc, so A scores 104 and fills in one radelc.</p>
+</section>
+<section id="radelci" class="level1 unnumbered">
+<h2 class="unnumbered"><a class="self" href="#radelci">Radelci</a></h2>
+<p>After every deal of Klop, every contract from Beggar upward, and every deal in which a Valat is won or lost, each player gets a <strong>radelc</strong>. Draw a small circle under each player’s name. The new radelci count from the next deal on.</p>
+<p><strong>Declarer:</strong> If declarer has at least one open radelc, declarer’s score is doubled, for a win or a loss. If declarer won the contract, they fill in one radelc. If they lost, the radelci stay open.</p>
+<p><strong>In Klop:</strong> Every player who has an open radelc scores double. A player with an open radelc who takes no tricks fills one in.</p>
+</section>
+<section id="klop" class="level1 unnumbered">
+<h2 class="unnumbered"><a class="self" href="#klop">Klop</a></h2>
+<p>Everyone plays alone and tries to take as few card points as possible. The rules for negative contracts apply. Forehand leads to the first trick.</p>
+<p><strong>Gifts:</strong> The winner of each of the first six tricks also takes the top talon card and shows it.</p>
+<p><strong>Scoring:</strong></p>
+<ul>
+<li><p>A player who takes <strong>no tricks</strong> scores +70.</p></li>
+<li><p>A player who takes <strong>more than 35</strong> card points scores <span class="math inline">−</span>70.</p></li>
+<li><p>If anyone scores +70 or <span class="math inline">−</span>70, nobody else scores.</p></li>
+<li><p>Otherwise, each player scores minus their card points.</p></li>
+</ul>
+</section>
+<section id="end-of-the-session" class="level1 unnumbered">
+<h2 class="unnumbered"><a class="self" href="#end-of-the-session">End of the Session</a></h2>
+<p>When you want to stop, play a <strong>Škis round</strong>. Play the deal as usual and note who was dealt the Škis. The next deal that this player deals is the last of the session. If the Škis was in the talon, play another Škis round.</p>
+<p>After the last deal, each player scores <span class="math inline">−</span>100 for each open radelc. The player with the highest score wins.</p>
+</section>
+<section id="mistakes" class="level1 unnumbered">
+<h2 class="unnumbered"><a class="self" href="#mistakes">Mistakes</a></h2>
+<p>A player who breaks a rule is penalised. Examples are playing a wrong card, discarding a forbidden card, not beating in a negative contract, and giving away information about your cards.</p>
+<p>That player alone scores minus the contract value, plus 35 in contracts that score a difference, plus every announced bonus. Kontras multiply this as usual, and it is doubled if declarer has an open radelc. Nobody else scores for that deal.</p>
+</section>
+<section id="common-variants" class="level1 unnumbered">
+<h2 class="unnumbered"><a class="self" href="#common-variants">Common Variants</a></h2>
+<p>Agree on the variants you use before you start. Each one changes only what it says. Its sources are named in brackets and listed under Sources.</p>
+<section id="deal-and-bidding" class="level2 unnumbered">
+<h3 class="unnumbered"><a class="self" href="#deal-and-bidding">Deal and Bidding</a></h3>
+<ul>
+<li><p><strong>Clockwise:</strong> Mirror every direction in these rules. Dealing, bidding, and play go to the left, Forehand is the player to the dealer’s left, and the player to the dealer’s right cuts. <em>(TZS)</em></p></li>
+<li><p><strong>Weak hands:</strong> Before the bidding, a player with one tarok, or with two taroks both lower than X, may also show their hand, and the same dealer deals again. <em>(pagat)</em></p></li>
+<li><p><strong>Three for everyone:</strong> Forehand does not have to open with Three, and any player may bid Three. Priority and holding work as usual. Nobody may choose Klop, so Forehand’s choice does not apply. If all three players pass, play Klop. <em>(pagat, Tarok.net, Repič)</em></p></li>
+<li><p><strong>Raising:</strong> After winning the bidding, and before the talon is turned up, declarer may name and play any contract higher than their last bid. <em>(pagat)</em></p></li>
+</ul>
+</section>
+<section id="talon-and-play" class="level2 unnumbered">
+<h3 class="unnumbered"><a class="self" href="#talon-and-play">Talon and Play</a></h3>
+<ul>
+<li><p><strong>Taroks only when forced:</strong> You may only discard a tarok if you have nothing else you are allowed to discard. Show it as usual. <em>(Tarok.net)</em></p></li>
+<li><p><strong>Forehand leads Solo Without:</strong> In Solo Without, Forehand leads to the first trick. <em>(Tarok.net, TZS)</em></p></li>
+</ul>
+</section>
+<section id="contracts-1" class="level2 unnumbered">
+<h3 class="unnumbered"><a class="self" href="#contracts-1">Contracts</a></h3>
+<ul>
+<li><p><strong>Higher values:</strong> Two is worth 30 and One is worth 50. Solo Without scores 80 plus the difference and has bonuses, as the normal contracts do. <em>(Tarok.net)</em></p></li>
+<li><p><strong>Tournament Beggar:</strong> Beggar is worth 125 and ranks above Solo Without. Only Valat ranks higher, and Valat may only be bid to overcall a Beggar. Play it without Open Beggar and Colour Valat. <em>(TZS)</em></p></li>
+<li><p><strong>Open Beggar (90):</strong> A contract that ranks just above Solo Without. Play it as Beggar, but after the first trick, declarer places their hand face up on the table. The defenders may not discuss their play. <em>(pagat)</em></p></li>
+<li><p><strong>Colour Valat (125):</strong> A contract without the talon, ranked just below Valat. Declarer leads to the first trick and must win every trick. Taroks only win when a tarok is led. When a suit card is led, the highest card of that suit wins. You must still play a tarok if you cannot follow suit. After the talon exchange in Three, Two, or One, declarer may also raise the contract to Colour Valat, which then also scores 125. <em>(pagat)</em></p></li>
+<li><p><strong>Announced Valat:</strong> In the round of announcements, declarer may announce Valat or Colour Valat on top of their contract. Colour Valat is then worth 125 in Three, 150 in Two, 175 in One, and 250 in Solo Without. Valat is worth 250, 300, 350, and 500. These values replace the announced Valat bonus and the raise to Colour Valat. Declarer leads to the first trick, and Colour Valat follows the rules of play above. Like any Valat, it replaces all other scores, and a failed one scores minus its value. <em>(Tarok.net)</em></p></li>
+</ul>
+</section>
+<section id="bonuses-and-kontras" class="level2 unnumbered">
+<h3 class="unnumbered"><a class="self" href="#bonuses-and-kontras">Bonuses and Kontras</a></h3>
+<ul>
+<li><p><strong>Silent Valat:</strong> An unannounced Valat is an ordinary bonus worth 50. It is added to the other scores instead of replacing them. <em>(Tarok.net)</em></p></li>
+<li><p><strong>Defenders score their bonuses:</strong> Bonuses of the defenders no longer count for or against declarer. An announced bonus scores its full value for the defender who announced it and half for the other. Silent Trula and Kings score 10 for each defender. A silent Pagat Ultimo scores 25 for its holder and 10 for the other defender. A failed bonus scores minus the same amounts. Valat counts as in the main rules. Use it with Kontra pays alone. <em>(Tarok.net)</em></p></li>
+<li><p><strong>Protected defender:</strong> When a defender’s announced bonus or silent Pagat Ultimo fails, the other defender also scores its value. A kontra fails when the contract or bonus it was said to succeeds. After a defender’s failed kontra, the other defender scores the points that the kontra added to declarer’s score. <em>(TZS)</em></p></li>
+<li><p><strong>Two kontra levels:</strong> Only Kontra and Re. <em>(Tarok.net)</em></p></li>
+<li><p><strong>Kontra pays alone:</strong> A kontra only doubles the score of a failed contract or bonus, and Re doubles it again. If the contract or bonus succeeds, it scores its normal value, and the player who said Kontra also scores minus that value, or twice that after Re. A contract’s value includes the difference. Nobody else’s score changes. Use it with Two kontra levels. <em>(Tarok.net)</em></p></li>
+</ul>
+</section>
+<section id="klop-1" class="level2 unnumbered">
+<h3 class="unnumbered"><a class="self" href="#klop-1">Klop</a></h3>
+<ul>
+<li><p><strong>Full at 35:</strong> A player with 35 card points already scores <span class="math inline">−</span>70. <em>(Tarok.net, TZS)</em></p></li>
+<li><p><strong>No reward for no tricks:</strong> Nobody scores +70, and a full player does not stop the others from scoring. Everyone else scores minus their card points. <em>(TZS)</em></p></li>
+<li><p><strong>No radelci in Klop:</strong> Radelci never double Klop scores, and nobody fills one in. <em>(Tarok.net)</em></p></li>
+<li><p><strong>Kontra to the Klop:</strong> Before the first lead, starting with Forehand, one player may say Kontra to the Klop. This doubles every Klop score. Then add one of two rules. In Tarok.net, a player who said Kontra and takes 18 or more card points scores double again. In TZS, if that player takes the most card points without being full, only their score is doubled. <em>(Tarok.net, TZS)</em></p></li>
+</ul>
+</section>
+<section id="scoring-and-radelci" class="level2 unnumbered">
+<h3 class="unnumbered"><a class="self" href="#scoring-and-radelci">Scoring and Radelci</a></h3>
+<ul>
+<li><p><strong>Rounded difference:</strong> Round the difference to the nearest 5. <em>(Tarok.net)</em></p></li>
+<li><p><strong>Mond of the other defender:</strong> If a defender’s Škis captures the other defender’s Mond, both defenders score <span class="math inline">−</span>20 instead. <em>(Tarok.net)</em></p></li>
+<li><p><strong>Emperor’s Trick without Mondfang:</strong> Losing the Mond in an Emperor’s Trick does not count as Mondfang. <em>(TZS)</em></p></li>
+<li><p><strong>Radelc on a loss:</strong> Declarer fills in one radelc whether they win or lose. <em>(TZS)</em></p></li>
+<li><p><strong>No radelc after Solo Without:</strong> Solo Without gives no radelci. <em>(TZS until 2018)</em></p></li>
+<li><p><strong>No cost for radelci:</strong> Open radelci cost nothing at the end of the session. <em>(Tarok.net, Tarok 124)</em></p></li>
+</ul>
+</section>
+<section id="session-and-table" class="level2 unnumbered">
+<h3 class="unnumbered"><a class="self" href="#session-and-table">Session and Table</a></h3>
+<ul>
+<li><p><strong>Fixed length:</strong> Play an agreed number of deals instead of a Škis round. A Tarok.net match has 24, and TZS tournaments usually play rounds of 21. <em>(Tarok.net, TZS)</em></p></li>
+<li><p><strong>Misdeal penalty:</strong> The dealer scores <span class="math inline">−</span>20 for each misdeal. <em>(TZS)</em> In Tarok.net, a player’s first misdeal brings a warning instead, and further ones cost <span class="math inline">−</span>20, <span class="math inline">−</span>40, <span class="math inline">−</span>60, and so on.</p></li>
+<li><p><strong>Deliberate mistakes:</strong> A player who breaks a rule on purpose scores another <span class="math inline">−</span>100. <em>(Tarok.net)</em></p></li>
+</ul>
+</section>
+</section>
+<section id="sources-and-credits" class="level1 unnumbered">
+<h2 class="unnumbered"><a class="self" href="#sources-and-credits">Sources and Credits</a></h2>
+<p>These rules follow the three-player game on pagat.com and in the TZS rulebook. Common Variants lists where the sources below differ.</p>
+<ul>
+<li><p>John McLeod, <em>Slovenian Tarok</em>, pagat.com, based on a contribution by Zoran Obradovic. <a href="https://www.pagat.com/tarot/sltarok.html" class="uri" target="_blank" rel="noopener">https://www.pagat.com/tarot/sltarok.html</a></p></li>
+<li><p>Miroslav Cigan, <em>Pravila taroka</em>, version 1.08 (2016), Tarok.net. <a href="https://www.tarok.net/pravila108.pdf" class="uri" target="_blank" rel="noopener">https://www.tarok.net/pravila108.pdf</a></p></li>
+<li><p>Oljan Repič, <em>How to Win at Tarok</em> (2019), The Book Patch, ISBN 9781642544893.</p></li>
+<li><p>Tarok 124, comparison of rule books. <a href="https://124.si/en/stevec#rulebook-differences" class="uri" target="_blank" rel="noopener">https://124.si/en/stevec#rulebook-differences</a></p></li>
+<li><p>Tarok zveza Slovenije (TZS), <em>Pravila tekmovalnega taroka</em> (2010), Word file. <a href="https://tarokzveza.si/wp-content/uploads/2020/11/PRAVILA-TEKMOVALNEGA-TAROKA-16.01.2010.doc" class="uri" target="_blank" rel="noopener">https://tarokzveza.si/wp-content/uploads/2020/11/PRAVILA-TEKMOVALNEGA-TAROKA-16.01.2010.doc</a></p></li>
+<li><p>TZS, rule change for Solo Without (2018). <a href="https://tarokzveza.si/novice/sprememba-tekmovalnih-pravil-v-letu-2018/" class="uri" target="_blank" rel="noopener">https://tarokzveza.si/novice/sprememba-tekmovalnih-pravil-v-letu-2018/</a></p></li>
+</ul>
+<hr />
+
+<p>CC BY-NC © 2026 Jonathan Ratschat. These rules are licensed under Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0). To view a copy of this license, visit <a href="https://creativecommons.org/licenses/by-nc/4.0/" class="uri" target="_blank" rel="noopener">https://creativecommons.org/licenses/by-nc/4.0/</a></p>
+</section>
+</article><nav class="jump-bar" aria-label="Jump to"><a href="#contents">Contents ↑</a><a href="#downloads">Files &amp; links ↓</a></nav>
+<section id="related" class="learn-next related"><h2>From my own games</h2><p>If you like this, try <a href="../../jugglin/" data-goatcounter-click="rules/slovenian-tarok/try-jugglin">Jugglin</a>, my streamlined 3-player Tarock.</p><nav class="doors" aria-label="Jugglin"><a class="door main" href="../../jugglin/learn.html" data-goatcounter-click="rules/slovenian-tarok/try-jugglin-learn"><span class="door-ico"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3.5" y="6" width="10" height="14" rx="2" transform="rotate(-8 8.5 13)"/><rect x="10" y="4" width="10" height="14" rx="2" transform="rotate(8 15 11)"/></svg></span><span class="door-text"><b>Learn Jugglin</b><small>Step by step, with example hands</small></span><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a><a class="door" href="../../jugglin/" data-goatcounter-click="rules/slovenian-tarok/try-jugglin-rules"><span class="door-ico"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5zM20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z"/></svg></span><span class="door-text"><b>Jugglin rules</b><small>Trick-taking · 3⁠–⁠4 players · 40–60 min</small></span><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a></nav></section>
+<section id="downloads">
+<h2>Downloads</h2>
+<ul class="rows"><li><a class="row" href="slovenian-tarok_rules.pdf" data-goatcounter-click="rules/slovenian-tarok/rules"><span class="tag">PDF</span><span class="row-text"><b>Rules</b><small>328 KB</small></span><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></a></li></ul>
+</section>
+<form class="newsletter" action="https://buttondown.com/api/emails/embed-subscribe/ratschat" method="post" target="_blank">
+<label for="newsletter-email">Want to hear when there’s a new game? Get an email from me, a few times a year at most.</label>
+<span class="newsletter-row"><input type="email" name="email" id="newsletter-email" required autocomplete="email" placeholder="you@example.com"><input type="hidden" name="embed" value="1"><button type="submit">Subscribe</button></span>
+<small>You’ll get an email to confirm first, and can unsubscribe any time. <a href="../../impressum/#privacy">Privacy</a></small>
+</form>
+<p class="feedback">Questions about these rules, or play it differently where you’re from? <a href="https://boardgamegeek.com/geekmail/compose?touser=Ephorus" data-goatcounter-click="rules/slovenian-tarok/feedback" target="_blank" rel="noopener">Send me a message on BoardGameGeek</a>.</p>
+<section class="more-games"><h2>More of my games</h2><ul class="minis"><li><a class="mini" href="../../yuklin/"><img src="../../yuklin/thumb.webp" width="48" height="48" alt="" loading="lazy"><span><b>Yuklin</b><small>Trick-taking · 5 players · 30–45 min</small></span></a></li><li><a class="mini" href="../../knocklin/"><img src="../../knocklin/thumb.webp" width="48" height="48" alt="" loading="lazy"><span><b>Knocklin</b><small>Rummy · 2 players · 30–45 min</small></span></a></li><li><a class="mini" href="../../peelin/"><img src="../../peelin/thumb.webp" width="48" height="48" alt="" loading="lazy"><span><b>Peelin</b><small>Climbing and shedding · 2 players · 10–30 min</small></span></a></li><li><a class="mini" href="../../slamlin/"><img src="../../slamlin/thumb.webp" width="48" height="48" alt="" loading="lazy"><span><b>Slamlin</b><small>Trick-taking · 2 players · 60–90 min</small></span></a></li><li><a class="mini" href="../../dopplin/"><img src="../../dopplin/thumb.webp" width="48" height="48" alt="" loading="lazy"><span><b>Dopplin</b><small>Climbing and shedding · 2 players · 20–60 min</small></span></a></li><li><a class="mini" href="../../grapplin/"><img src="../../grapplin/thumb.webp" width="48" height="48" alt="" loading="lazy"><span><b>Grapplin</b><small>Climbing and shedding · 2 players · 15–35 min</small></span></a></li></ul></section>
+</main>
+<footer class="site-footer"><a href="../../impressum/">Impressum &amp; privacy</a></footer>
+<script data-goatcounter="https://ephorus.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
