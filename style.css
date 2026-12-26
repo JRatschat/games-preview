@@ -1,0 +1,1536 @@
+/* Archivo, served from here so that no page loads anything from another site (SIL Open Font License, assets/archivo-license.txt). */
+@font-face { font-family: Archivo; font-weight: 100 900; font-display: swap; src: url(archivo-latin-ext.woff2) format("woff2"); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: Archivo; font-weight: 100 900; font-display: swap; src: url(archivo-latin.woff2) format("woff2"); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+
+:root {
+  --bg: #fbfaf7;
+  --fg: #1d1c1a;
+  --muted: #6b675f;
+  --rule: #e4e0d8;
+  --link: #8a2f1c;
+  --link-hover: #5e1d10;
+  --suit-red: #c0272d;
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #161514;
+    --fg: #e9e6df;
+    --muted: #a19c92;
+    --rule: #2f2d2a;
+    --link: #f0a58f;
+    --link-hover: #ffc9b9;
+    --suit-red: #ff7b7b;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0 auto;
+  max-width: 40rem;
+  padding: 3rem 1rem 4rem;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: Archivo, "Helvetica Neue", Arial, sans-serif;
+  font-size: 1.125rem;
+  line-height: 1.6;
+  overflow-wrap: break-word;
+}
+
+h1, h2 {
+  font-family: Archivo, "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+h1 { font-size: 2.25rem; margin: 0 0 0.5rem; letter-spacing: -0.02em; }
+h2 { font-size: 1.25rem; margin: 2.5rem 0 0.5rem; }
+
+p { margin: 0 0 1rem; }
+
+a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: 0.15em; }
+a:hover { color: var(--link-hover); text-decoration-thickness: 2px; }
+
+header { margin-bottom: 2rem; }
+.intro { font-size: 1.2rem; color: var(--muted); }
+.intro { margin-bottom: 0.5rem; }
+.crumb { margin-bottom: 1.5rem; font-size: 0.95rem; }
+.crumb a { text-decoration: none; }
+
+/* A game whose rules may still change: a small sign by its name */
+.badge {
+  display: inline-block;
+  vertical-align: 0.2em;
+  margin-left: 0.4em;
+  padding: 0.05em 0.5em;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font: 600 0.88rem/1.5 Archivo, "Helvetica Neue", Arial, sans-serif;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--link);
+  white-space: nowrap;
+}
+.experimental {
+  font-family: Archivo, "Helvetica Neue", Arial, sans-serif;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+.experimental .badge { margin: 0 0.35em 0 0; vertical-align: 0.1em; }
+
+
+
+h1.logo { margin: 0 0 1rem; line-height: 0; }
+h1.logo img { display: block; width: 100%; height: auto; border-radius: 0.75rem; }
+.about { margin-top: 3.5rem; scroll-margin-top: 2rem; }
+#games { margin-top: 2.5rem; }
+.about h2, .section-label {
+  margin: 0 0 0.75rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--muted);
+}
+.about p { margin-bottom: 0.85rem; }
+.section-intro { color: var(--muted); font-size: 1rem; }
+.others ul { list-style: none; margin: 0; padding: 0; }
+.others li { padding: 0.9rem 0; border-top: 1px solid var(--rule); }
+.others li:last-child { border-bottom: 1px solid var(--rule); }
+.others h3 { margin: 0 0 0.3rem; font-family: Archivo, "Helvetica Neue", Arial, sans-serif; font-size: 1.125rem; font-weight: 600; line-height: 1.35; }
+.others h3 a:first-child { color: inherit; }
+.others li p { margin: 0; }
+.others li p + p { margin-top: 0.6rem; }
+
+
+@media (max-width: 30rem) {
+  body { padding-top: 2rem; font-size: 1.0625rem; }
+  h1 { font-size: 1.75rem; }
+}
+
+/* Dropdowns (overview, differences, designer's note): small pills that open a tinted panel */
+.drops { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.5rem 0 0; }
+.drops .overview[open] { flex-basis: 100%; margin: 0.15rem 0 0.25rem; }
+header .drops { margin-top: 1rem; }
+.overview summary, .compare summary {
+  display: inline-flex; align-items: center; gap: 0.35rem;
+  cursor: pointer; list-style: none;
+  border: 1px solid var(--rule); border-radius: 999px;
+  background: var(--surface);
+  font: 500 0.82rem/1.3 var(--sans); color: var(--muted);
+  transition: color 0.15s, border-color 0.15s, background 0.15s;
+}
+.overview summary { padding: 0.3rem 0.75rem 0.3rem 0.8rem; }
+.compare summary { padding: 0.4rem 0.9rem; font-size: 0.88rem; }
+.overview summary::-webkit-details-marker, .compare summary::-webkit-details-marker { display: none; }
+/* A drawn chevron that turns over when open */
+.overview summary::after, .compare summary::after {
+  content: ""; width: 0.7rem; height: 0.7rem; margin-left: 0.05rem;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") center / contain no-repeat;
+  transition: transform 0.2s;
+}
+.overview[open] summary::after, .compare[open] summary::after { transform: rotate(180deg); }
+.overview summary:hover, .compare summary:hover { color: var(--fg); border-color: var(--muted); }
+.overview summary:focus-visible, .compare summary:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+.overview[open] summary, .compare[open] summary { color: var(--link); background: var(--tint); border-color: transparent; }
+.overview[open] summary { margin-bottom: 0.6rem; }
+.overview .drop-body { padding: 1rem 1.15rem 0.2rem; border-radius: 0.9rem; background: var(--tint); }
+.overview .drop-body p { font-size: 0.98rem; line-height: 1.6; margin: 0 0 0.8rem; }
+.overview .drop-body h3 {
+  margin: 0.25rem 0 0.4rem;
+  font: 600 0.85rem/1.4 var(--sans); letter-spacing: 0; text-transform: none; color: var(--muted);
+}
+.overview .drop-body h3 + p { margin-top: 0; }
+.overview .drop-body h3:not(:first-child) { margin-top: 1.4rem; }
+
+/* Rules converted from LaTeX */
+/* A game with one set of rules per player count: which one this page shows */
+.editions {
+  margin: 2.5rem 0 0;
+  padding: 0.6rem 0.9rem;
+  border: 1px solid var(--rule);
+  border-radius: 0.5rem;
+  font-family: Archivo, "Helvetica Neue", Arial, sans-serif;
+  font-size: 0.95rem;
+}
+.editions strong { font-weight: 600; }
+.editions + .toc { margin-top: 1.5rem; }
+@media (min-width: 78rem) { .editions + .toc { margin-top: 0; } }
+.toc { margin: 2.5rem 0 1rem; }
+/* Numbers drawn as counters, not list markers: Safari misplaces list markers
+   inside columns, and a scrolling box clips markers that hang outside it.
+   Inline, so the number sits on the same baseline as the title. */
+.toc ol { margin: 0; padding: 0; list-style: none; counter-reset: toc; columns: 2 14rem; column-gap: 2rem; }
+.toc li { break-inside: avoid; position: relative; padding-left: 2rem; counter-increment: toc; }
+.toc li::before {
+  content: counter(toc) ".";
+  display: inline-block;
+  width: 1.5rem;
+  margin: 0 0.5rem 0 -2rem;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.rules h2 { margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid var(--rule); }
+.rules h3 { font-family: Archivo, "Helvetica Neue", Arial, sans-serif; font-size: 1.05rem; margin: 1.75rem 0 0.5rem; }
+.rules .header-section-number { color: var(--muted); font-weight: 500; margin-right: 0.35em; }
+.rules ul, .rules ol { padding-left: 1.4rem; margin: 0 0 1rem; }
+.rules li { margin-bottom: 0.4rem; }
+.rules li > p { margin: 0; }
+.rules hr { width: 30%; margin: 1.5rem 0; border: 0; border-top: 1px solid var(--rule); }
+.rules img { max-width: 100%; height: auto; }
+.rules :target { scroll-margin-top: 1rem; }
+/* Each heading links to itself: it looks like a heading, with a # on hover */
+.rules a.self { color: inherit; text-decoration: none; }
+.rules a.self::after {
+  content: "#";
+  margin-left: 0.35em;
+  color: var(--muted);
+  font-weight: 400;
+  opacity: 0;
+}
+.rules a.self:hover::after, .rules a.self:focus-visible::after { opacity: 1; }
+@media (hover: none) { .rules a.self::after { opacity: 0.5; } }
+
+.rules table {
+  display: block;
+  width: fit-content;   /* narrow tables are centred, wide ones fill the column */
+  max-width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  margin: 0 auto 1.25rem;
+  font-size: 0.95rem;
+  font-variant-numeric: tabular-nums;
+}
+.rules caption {
+  white-space: nowrap;   /* a narrow table widens to its caption instead of squeezing it onto several lines */
+  text-align: left;
+  padding-bottom: 0.35rem;
+  font-family: Archivo, "Helvetica Neue", Arial, sans-serif;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+.rules caption .label { font-weight: 600; color: var(--fg); }
+.rules th, .rules td { padding: 0.35rem 0.6rem; text-align: left; vertical-align: top; }
+.rules tr > :first-child { padding-left: 0; }
+.rules tr > :last-child { padding-right: 0; }
+.rules thead th { border-bottom: 1px solid var(--muted); font-family: Archivo, "Helvetica Neue", Arial, sans-serif; }
+.rules tbody tr { border-bottom: 1px solid var(--rule); }
+/* Numbers and short values ("10 + diff.") stay on one line; the text column wraps instead. */
+.rules td[style*="text-align: right"] { white-space: nowrap; }
+
+.suit { font-style: normal; }
+.suit.red { color: var(--suit-red); }
+.circled {
+  display: inline-block;
+  min-width: 1.6em;
+  padding: 0 0.3em;
+  border: 1px solid currentColor;
+  border-radius: 1em;
+  text-align: center;
+  line-height: 1.45;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+/* From deep in long rules: up to the contents, or down to the files and links */
+.jump-bar {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  display: flex;
+  border: 1px solid var(--rule);
+  border-radius: 1.25rem;
+  background: var(--bg);
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.12);
+  font-family: Archivo, "Helvetica Neue", Arial, sans-serif;
+  font-size: 0.85rem;
+  overflow: hidden;
+}
+.jump-bar a { padding: 0.55rem 0.85rem; text-decoration: none; }
+.jump-bar a + a { border-left: 1px solid var(--rule); }
+.toc, #downloads, #links { scroll-margin-top: 1rem; }
+/* The front page: its sections, on every screen size */
+#games { scroll-margin-top: 1.5rem; }
+.toc-more { display: none; }
+
+/* Wide screens: the contents stay in view beside the rules */
+@media (min-width: 78rem) {
+  .toc {
+    position: fixed;
+    top: 3rem;
+    left: calc(50% - 20rem - 17rem);
+    width: 14rem;
+    max-height: calc(100vh - 6rem);
+    overflow-y: auto;
+    margin: 0;
+    font-size: 0.9rem;
+    line-height: 1.4;
+  }
+  .toc h2 { margin-top: 0; font-size: 0.85rem; letter-spacing: 0; text-transform: none; color: var(--muted); }
+  .toc ol { columns: auto; }
+  .toc li { margin-bottom: 0.35rem; }
+  .toc-more { display: block; margin: 1rem 0 0; padding-top: 0.75rem; border-top: 1px solid var(--rule); }
+  .jump-bar:not(.sections) { display: none; }
+}
+
+/* End of a game page: feedback and the other games */
+.feedback { margin: 1rem 0 0; font-size: 0.95rem; color: var(--muted); }
+.about + .feedback { margin-top: 1.5rem; }
+.newsletter ~ .feedback { margin-top: 0.5rem; }
+form.newsletter { margin: 1.5rem 0 0; padding: 1rem; border: 1px solid var(--rule); border-radius: 0.5rem; font-size: 0.95rem; }
+form.newsletter label { display: block; margin-bottom: 0.6rem; }
+.newsletter-row { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.newsletter-row input { flex: 1 1 12rem; min-width: 0; padding: 0.45rem 0.6rem; font: inherit; color: var(--fg); background: var(--bg); border: 1px solid var(--muted); border-radius: 0.35rem; }
+.newsletter-row button { padding: 0.45rem 1rem; font: inherit; color: var(--bg); background: var(--link); border: 0; border-radius: 0.35rem; cursor: pointer; }
+.newsletter-row button:hover { background: var(--link-hover); }
+form.newsletter small { display: block; margin-top: 0.6rem; font-size: 0.85rem; color: var(--muted); }
+
+/* Foot of every page: the Impressum and privacy link */
+.site-footer { margin: 3rem 0 1rem; padding-top: 1rem; border-top: 1px solid var(--rule); font-size: 0.85rem; color: var(--muted); }
+.site-footer a { color: inherit; }
+.legal h3 { margin: 1.25rem 0 0.25rem; font-size: 1rem; }
+
+/* Contents without counters: the steps carry their own numbers */
+.toc.plain li { padding-left: 0; }
+.toc.plain li::before { content: none; }
+
+:root {
+  --card: #fffdf8;
+  --card-ink: #1d1c1a;
+  --card-red: #c0272d;
+  --card-edge: #c9c3b6;
+  --wild: #f3dc9b;
+  --wild-edge: #b48a2c;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --card: #f4f0e6; --card-edge: #8d877c; --wild: #ecd08a; --wild-edge: #d9a943; }
+}
+
+.learn .part {
+  margin: 3.5rem 0 -1.75rem;
+  font-family: Archivo, "Helvetica Neue", Arial, sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--link);
+}
+.learn .part span { margin-left: 0.4em; color: var(--muted); font-weight: 500; letter-spacing: 0; text-transform: none; font-size: 0.95rem; }
+.learn h2 .step {
+  display: inline-grid;
+  place-items: center;
+  width: 1.75em;
+  height: 1.75em;
+  margin-right: 0.5em;
+  border-radius: 50%;
+  background: var(--fg);
+  color: var(--bg);
+  font-size: 0.85em;
+  font-weight: 700;
+  vertical-align: 0.1em;
+  font-variant-numeric: tabular-nums;
+}
+.learn h3 { margin-top: 1.5rem; }
+.learn ol.big { list-style: none; padding: 0; counter-reset: big; }
+.learn ol.big li { position: relative; padding-left: 2.4rem; margin-bottom: 0.7rem; counter-increment: big; }
+.learn ol.big li::before {
+  content: counter(big);
+  position: absolute;
+  left: 0;
+  top: 0.15rem;
+  width: 1.6rem;
+  height: 1.6rem;
+  border: 1px solid var(--muted);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font: 600 0.85rem/1 Archivo, "Helvetica Neue", Arial, sans-serif;
+}
+
+/* "The word": the game's term, introduced after the plain-language idea */
+.learn .word {
+  padding: 0.1rem 0 0.1rem 1rem;
+  border-left: 2px solid var(--link);
+  font-size: 1rem;
+}
+.learn .word b {
+  display: block;
+  font: 600 0.88rem/1.6 Archivo, "Helvetica Neue", Arial, sans-serif;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--link);
+}
+.learn .try {
+  padding: 0.75rem 1rem;
+  border: 1px dashed var(--muted);
+  border-radius: 0.5rem;
+  font-size: 1rem;
+}
+.learn .try b { font-family: Archivo, "Helvetica Neue", Arial, sans-serif; }
+.learn .small { font-size: 0.95rem; color: var(--muted); }
+
+/* "Check yourself": a question with its answer folded away */
+.learn details.check { margin: 0 0 1rem; padding: 0.6rem 0.9rem; border: 1px solid var(--rule); border-radius: 0.5rem; }
+.learn details.check summary {
+  cursor: pointer;
+  list-style: none;
+  font-family: Archivo, "Helvetica Neue", Arial, sans-serif;
+  font-size: 0.95rem;
+}
+.learn details.check summary::-webkit-details-marker { display: none; }
+.learn details.check summary::before { content: "+"; display: inline-block; width: 1em; font-weight: 600; color: var(--muted); }
+.learn details.check[open] summary::before { content: "\2212"; }
+.learn details.check summary b { color: var(--link); font-weight: 600; }
+.learn details.check summary:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; border-radius: 2px; }
+.learn details.check[open] summary { margin-bottom: 0.6rem; }
+.learn details.check > div { padding-left: 1rem; border-left: 2px solid var(--rule); }
+.learn details.check > div > :last-child { margin-bottom: 0; }
+
+/* Folded small rules at the end */
+.learn details.more { border-top: 1px solid var(--rule); padding: 0.6rem 0; }
+.learn details.more:last-of-type { border-bottom: 1px solid var(--rule); margin-bottom: 1.25rem; }
+.learn details.more summary { cursor: pointer; font-family: Archivo, "Helvetica Neue", Arial, sans-serif; font-weight: 600; font-size: 1rem; list-style: none; }
+.learn details.more summary::-webkit-details-marker { display: none; }
+.learn details.more summary::before { content: "+"; display: inline-block; width: 1em; color: var(--muted); }
+.learn details.more[open] summary::before { content: "\2212"; }
+.learn details.more summary:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; border-radius: 2px; }
+.learn details.more[open] summary { margin-bottom: 0.5rem; }
+.learn details.more p:last-child { margin-bottom: 0.2rem; }
+
+/* Playing cards, drawn with text */
+.cards { display: inline-flex; flex-wrap: wrap; gap: 0.25rem; vertical-align: middle; }
+.card {
+  display: inline-grid;
+  place-items: center;
+  width: 2.3rem;
+  height: 3.2rem;
+  border: 1px solid var(--card-edge);
+  border-radius: 0.3rem;
+  background: var(--card);
+  color: var(--card-ink);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.14);
+  font: 700 0.95rem/1 Archivo, "Helvetica Neue", Arial, sans-serif;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.card.red { color: var(--card-red); }
+.card { grid-auto-flow: column; justify-content: center; }  /* rank and suit side by side */
+.card .suit { color: inherit; }  /* a card keeps its own ink, also in dark mode */
+.card.wild { background: var(--wild); border-color: var(--wild-edge); }
+.card.wild.red { color: #96191f; }  /* darker red, so it stays readable on the yellow */
+/* Drawn inside the card's edge, so neighbouring highlighted cards don't run into each other */
+.card.new { border-color: var(--link); box-shadow: inset 0 0 0 1px var(--link), 0 1px 2px rgb(0 0 0 / 0.14); }
+.card.out { opacity: 0.75; text-decoration: line-through; text-decoration-thickness: 2px; }
+.card.out.red { color: #8f171c; }
+.card.back { background: repeating-linear-gradient(45deg, #8a2f1c 0 5px, #6e2516 5px 10px); border-color: #5e1d10; }
+.card.sm { width: 1.85rem; height: 2.6rem; font-size: 0.8rem; }
+.card.hl { transform: translateY(-0.45rem); box-shadow: 0 3px 6px rgb(0 0 0 / 0.22); }
+.card.dim { opacity: 0.62; box-shadow: none; }
+.card.gap { background: transparent; border-style: dashed; border-color: var(--muted); box-shadow: none; }
+.cards:has(.hl) { padding-top: 0.45rem; }
+/* A whole hand of up to 13 cards stays on one line on phones */
+.cards.long { flex-wrap: nowrap; gap: 0.2rem; }
+@media (max-width: 30rem) {
+  .cards.long .card { width: 1.45rem; height: 2.2rem; font-size: 0.7rem; border-radius: 0.25rem; }
+  /* On the narrowest phones, or zoomed in, the cards of a long hand get narrower instead of running off the screen */
+  .cards.long { max-width: 100%; gap: min(0.2rem, 0.6vw); }
+  .cards.long .card { flex: 0 1 auto; min-width: 0; }
+  .meld:has(.cards.long) { min-width: 0; max-width: 100%; grid-template-columns: minmax(0, auto); }
+}
+.cards.row { margin-bottom: 1rem; }
+.hand { display: flex; flex-wrap: wrap; gap: 0.9rem 1.4rem; align-items: flex-end; margin: 0 0 1rem; }
+.meld { display: grid; gap: 0.3rem; }
+.meld > span:first-child { font: 500 0.8rem/1.3 Archivo, "Helvetica Neue", Arial, sans-serif; color: var(--muted); }
+.dead .card { border-style: dashed; }
+.stack { position: relative; display: inline-block; width: 2.3rem; height: 3.2rem; margin: 6px 6px 0 0; }
+.stack .card { position: absolute; left: 0; top: 0; }
+.stack .card + .card { left: 3px; top: -3px; }
+.stack .card + .card + .card { left: 6px; top: -6px; }
+.legend { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; margin: 0 0 1rem; font: 0.85rem/1.4 Archivo, "Helvetica Neue", Arial, sans-serif; color: var(--muted); }
+.legend > span { display: inline-flex; align-items: center; gap: 0.45rem; }
+.legend .card { width: 1.6rem; height: 2.2rem; font-size: 0.7rem; }
+/* Tables line up with the text, and each cell's content sits on the row's middle line */
+.learn table { display: table; width: 100%; margin: 0 0 1.25rem; }
+.learn th, .learn td { vertical-align: middle; }
+.learn table .cards { gap: 0.2rem; }
+.learn td.n, .learn th.n { text-align: right; }
+
+.learn .suits { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; margin: 0 0 1rem; padding: 0; list-style: none; }
+.learn .suits li { display: flex; align-items: center; gap: 0.6rem; margin: 0; padding: 0.35rem 0.7rem; border: 1px solid var(--rule); border-radius: 0.5rem; }
+.suits .suit { font-size: 1.6rem; line-height: 1; }
+
+/* The ladder of levels, Ace to past King */
+.ladder { display: grid; grid-template-columns: repeat(14, 1fr); gap: 0.2rem; align-items: end; margin: 0 0 0.3rem; }
+.ladder span {
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--rule);
+  border-radius: 0.25rem;
+  font: 600 0.8rem/1 Archivo, "Helvetica Neue", Arial, sans-serif;
+}
+/* Each rung a little higher than the last */
+.ladder span:nth-child(1) { height: 1.9rem; }
+.ladder span:nth-child(2) { height: 2.1rem; }
+.ladder span:nth-child(3) { height: 2.3rem; }
+.ladder span:nth-child(4) { height: 2.5rem; }
+.ladder span:nth-child(5) { height: 2.7rem; }
+.ladder span:nth-child(6) { height: 2.9rem; }
+.ladder span:nth-child(7) { height: 3.1rem; }
+.ladder span:nth-child(8) { height: 3.3rem; }
+.ladder span:nth-child(9) { height: 3.5rem; }
+.ladder span:nth-child(10) { height: 3.7rem; }
+.ladder span:nth-child(11) { height: 3.9rem; }
+.ladder span:nth-child(12) { height: 4.1rem; }
+.ladder span:nth-child(13) { height: 4.3rem; }
+.ladder span:nth-child(14) { height: 4.5rem; }
+.ladder .start { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+.ladder .goal { background: var(--link); color: var(--bg); border-color: var(--link); }
+.ladder-ends { display: flex; justify-content: space-between; gap: 1rem; margin: 0 0 1rem; font: 0.8rem/1.4 Archivo, "Helvetica Neue", Arial, sans-serif; color: var(--muted); }
+
+/* One turn, as three boxes */
+.turn { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; margin: 0 0 1rem; font: 600 0.95rem/1.3 Archivo, "Helvetica Neue", Arial, sans-serif; }
+.turn span { padding: 0.35rem 0.7rem; border: 1px solid var(--fg); border-radius: 0.4rem; }
+.turn span.maybe { border-style: dashed; border-color: var(--link); color: var(--link); }
+.turn i { font-style: normal; color: var(--muted); }
+
+.procon { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 0.25rem 1.5rem; margin: 0 0 1rem; }
+.procon h3 { margin-top: 0.5rem; }
+
+/* A worked deal, beat by beat */
+.learn .beat { margin: 0; padding: 0.9rem 0 0.4rem; border-top: 1px dashed var(--rule); }
+.learn .beat > b:first-child { display: block; margin-bottom: 0.3rem; font: 600 0.88rem/1.6 Archivo, "Helvetica Neue", Arial, sans-serif; letter-spacing: 0; text-transform: none; color: var(--muted); }
+
+/* A list of named things, such as contracts, each with its description */
+.learn dl { margin: 0 0 1.75rem; }
+.learn dt { margin-top: 0.75rem; font: 600 1rem/1.4 Archivo, "Helvetica Neue", Arial, sans-serif; }
+.learn dt:first-child { margin-top: 0; }
+.learn dd { margin: 0.15rem 0 0; padding-left: 1rem; border-left: 2px solid var(--rule); }
+
+.learn-next { margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid var(--rule); scroll-margin-top: 1rem; }
+.learn-next h2 { margin-top: 0; }
+
+/* Banner on preview builds of pull requests */
+.preview {
+  margin: -1.5rem 0 2rem;
+  padding: 0.4rem 0.8rem;
+  border: 1px dashed var(--link);
+  border-radius: 0.5rem;
+  color: var(--link);
+  font-family: Archivo, "Helvetica Neue", Arial, sans-serif;
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+/* Printing a page: no floating or pinned navigation, no screen-only extras */
+@media print {
+  .jump-bar, .toc-more, .preview, .rules a.self::after { display: none; }
+  .toc { position: static; width: auto; max-height: none; overflow: visible; margin: 2rem 0 1rem; }
+  .toc ol { columns: 2 14rem; }
+  body { max-width: none; padding: 0; }
+}
+
+/* ==========================================================================
+   The way into a game: cards on the front page, the header of a game's page
+   ========================================================================== */
+:root {
+  --sans: Archivo, "Helvetica Neue", Arial, sans-serif;
+  --tint: rgba(138, 47, 28, 0.075);
+  --tint-strong: rgba(138, 47, 28, 0.13);
+  --surface: #ffffff;
+  --shadow: 0 1px 2px rgba(29, 28, 26, 0.04), 0 4px 16px rgba(29, 28, 26, 0.05);
+  --shadow-hover: 0 2px 4px rgba(29, 28, 26, 0.05), 0 12px 32px rgba(29, 28, 26, 0.09);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --tint: rgba(240, 165, 143, 0.09);
+    --tint-strong: rgba(240, 165, 143, 0.16);
+    --surface: #1d1c1a;
+    --shadow: 0 0 0 1px rgba(255, 255, 255, 0.02);
+    --shadow-hover: 0 0 0 1px rgba(255, 255, 255, 0.04), 0 12px 32px rgba(0, 0, 0, 0.35);
+  }
+}
+svg.i { width: 1em; height: 1em; flex: none; vertical-align: -0.125em; }
+
+/* A small line above a description: the genre */
+.kicker {
+  margin: 0 0 0.35rem;
+  font: 600 0.88rem/1.4 var(--sans);
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--link);
+}
+header .kicker { margin-top: 0.25rem; }
+
+/* A game's tagline under its name: a player's thought, in the text face's italic */
+.tagline {
+  margin: 0 0 0.9rem;
+  font-style: normal;
+  font-size: 1.22rem;
+  line-height: 1.35;
+  color: var(--fg);
+}
+header .tagline { margin: -0.15rem 0 1rem; font-size: 1.35rem; }
+
+/* ---- Front page: a menu, one card per game, each card one link to the game's page ---- */
+.game-cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+.game-card {
+  min-width: 0; border: 1px solid var(--rule); border-radius: 1.1rem;
+  background: var(--surface); box-shadow: var(--shadow);
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+.game-card:has(.gc-link:hover) { box-shadow: var(--shadow-hover); transform: translateY(-2px); }
+.game-card { display: flex; flex-direction: column; }
+.gc-link {
+  flex: 1; display: flex; flex-direction: column; box-sizing: border-box;
+  padding: clamp(1rem, 2.2vw, 1.5rem); color: inherit; text-decoration: none; border-radius: inherit;
+}
+.gc-drops { padding: 0 clamp(1rem, 2.2vw, 1.5rem) clamp(1rem, 2.2vw, 1.5rem); }
+.gc-drops .drops { margin: 0; padding-top: 0.9rem; border-top: 1px solid var(--rule); }
+.gc-link:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+.gc-head { display: flex; flex-wrap: wrap; gap: 0.6rem 1rem; align-items: center; justify-content: space-between; }
+.gc-head h3 { width: min(11rem, 52%); margin: 0; font: 650 1.4rem/1.2 var(--sans); }
+.gc-head img { display: block; width: 100%; height: auto; border-radius: 0.52rem; }
+.gc-head .kicker { flex: 1; margin: 0; max-width: 10rem; text-align: right; text-wrap: balance; }
+.game-card .tagline { margin: 0.75rem 0 0.6rem; }
+.gc-pitch { display: block; margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--rule); }
+.gc-sec { display: block; }
+.gc-sec + .gc-sec { margin-top: 0.85rem; }
+.gc-sec b { display: block; margin-bottom: 0.15rem; font: 650 0.95rem/1.35 var(--sans); }
+.gc-sec span { display: block; font-size: 1.04rem; line-height: 1.5; }
+.gc-sec + .gc-sec span { font-style: normal; }
+.gc-go {
+  display: inline-flex; align-items: center; gap: 0.35rem; margin-top: auto; padding-top: 0.9rem;
+  font: 600 0.9rem/1.3 var(--sans); color: var(--link);
+}
+.gc-go svg.i { transition: transform 0.15s; }
+.gc-link:hover .gc-go svg.i { transform: translateX(3px); }
+@media (min-width: 62rem) {
+  .game-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 27rem) {
+  .gc-head .kicker { font-size: 0.7rem; }
+}
+.gc-meta {
+  list-style: none; margin: 0 0 0.35rem; padding: 0;
+  display: flex; flex-wrap: wrap; gap: 0.25rem 1rem;
+  font: 0.88rem/1.5 var(--sans); color: var(--muted);
+}
+.gc-meta li { display: inline-flex; align-items: center; gap: 0.35rem; white-space: nowrap; }
+.gc-meta svg.i { width: 1.05em; height: 1.05em; opacity: 0.85; }
+.gc-needs { margin: 0; font: 0.88rem/1.5 var(--sans); color: var(--muted); }
+.gc-needs span { font-weight: 600; margin-right: 0.25em; color: var(--fg); opacity: 0.75; }
+
+.door > svg.i { transition: transform 0.15s; }
+.door:focus-visible, .chips a:focus-visible, .mini:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+
+/* ---- A game's page: the facts as a small table ---- */
+.stats {
+  display: flex; flex-wrap: wrap;
+  margin: 1.5rem 0 0;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  font-family: var(--sans);
+}
+.stats div { padding: 0.7rem 1.1rem 0.75rem 0; margin-right: 1.1rem; border-right: 1px solid var(--rule); }
+.stats div:last-child { border-right: 0; margin-right: 0; }
+.stats .need { flex: 1 1 12rem; }
+.stats + .files-in { margin-top: 1.25rem; }  /* a write-up has no doors between them */
+.stats dt { font-size: 0.7rem; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--muted); }
+.stats dd { margin: 0.1rem 0 0; font-size: 1rem; font-weight: 500; line-height: 1.35; }
+@media (max-width: 34rem) {
+  .stats .need { flex-basis: 100%; border-top: 1px solid var(--rule); margin-right: 0; }
+  .stats div:nth-last-child(2) { border-right: 0; margin-right: 0; }
+}
+
+/* Short introductions before the learning and download links. */
+.crumb:has(.skip-rules) { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 1rem; }
+.crumb .skip-rules { text-decoration: underline; }
+.game-intro h2 { margin: 1.5rem 0 0.5rem; font-size: 1.15rem; }
+.game-intro p { margin: 0.6rem 0 0; }
+.game-intro .for-you { margin-top: 1.5rem; padding-left: 1.1rem; border-left: 3px solid var(--tint-strong); }
+.game-intro .for-you h2 { margin-top: 0; }
+.game-intro .for-you p { font-style: normal; }
+.game-intro { margin-bottom: 1.75rem; }
+.doors + .files-in { margin-top: 1.25rem; }
+/* Every corner bar slides away while you scroll down, so it never covers what you read */
+.jump-bar { transition: transform 0.25s ease, opacity 0.25s ease; }
+.jump-bar.away { transform: translateY(calc(100% + 1.5rem)); opacity: 0; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .jump-bar { transition: none; } }
+/* Learning pages: a thin line at the top fills as you read the steps */
+.read-progress { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 5; pointer-events: none; }
+.read-progress span { display: block; height: 100%; background: var(--link); opacity: 0.7; transform: scaleX(0); transform-origin: 0 50%; }
+@media print { .read-progress { display: none; } }
+#game-rules { scroll-margin-top: 1rem; }
+
+/* ---- A game's page: the main ways in ---- */
+.doors { display: grid; grid-template-columns: 1fr; gap: 0.75rem; margin: 1.5rem 0 1.4rem; }
+@media (min-width: 34rem) { .doors:has(.door + .door) { grid-template-columns: 1.2fr 1fr; } }
+.door {
+  display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 0.9rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--rule); border-radius: 1rem;
+  background: var(--surface);
+  color: var(--fg); text-decoration: none;
+  font-family: var(--sans);
+  box-shadow: var(--shadow);
+  transition: box-shadow 0.2s, transform 0.2s, background 0.2s;
+}
+.door:hover { color: var(--fg); text-decoration: none; transform: translateY(-1px); box-shadow: var(--shadow-hover); }
+.door.main { background: var(--tint); border-color: transparent; box-shadow: none; }
+.door.main:hover { background: var(--tint-strong); }
+.door-ico {
+  display: grid; place-items: center; width: 2.6rem; height: 2.6rem;
+  border-radius: 0.75rem; background: var(--bg); color: var(--link);
+  box-shadow: 0 0 0 1px var(--rule);
+}
+.door.main .door-ico { box-shadow: none; }
+.door-ico svg.i { width: 1.35rem; height: 1.35rem; }
+.door b { display: block; font-size: 1.05rem; font-weight: 650; color: var(--link); line-height: 1.3; }
+.door small { display: block; font-size: 0.86rem; line-height: 1.35; color: var(--muted); margin-top: 0.1rem; }
+.door > svg.i { color: var(--link); width: 1.1rem; height: 1.1rem; }
+.door:hover > svg.i { transform: translateX(3px); }
+
+/* ---- A game's page: files as tags ---- */
+.mini-label {
+  margin: 0 0 0.55rem;
+  font: 600 0.88rem/1 var(--sans); letter-spacing: 0; text-transform: none; color: var(--muted);
+}
+.chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0; padding: 0; list-style: none; font-family: var(--sans); }
+.chips a {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.35rem 0.8rem 0.35rem 0.4rem;
+  border: 1px solid var(--rule); border-radius: 999px;
+  font-size: 0.88rem; font-weight: 500; line-height: 1.4;
+  color: var(--fg); text-decoration: none; background: var(--surface);
+}
+.chips a:hover { border-color: var(--link); color: var(--link); text-decoration: none; }
+.chips .tag {
+  font-size: 0.64rem; font-weight: 700; letter-spacing: 0; text-transform: none;
+  padding: 0.12rem 0.45rem; border-radius: 999px; background: var(--tint); color: var(--link);
+}
+.chips-note { margin: 0.55rem 0 0; font: 0.82rem/1.45 var(--sans); color: var(--muted); }
+.version { margin: 1.1rem 0 0; font: 0.82rem/1.4 var(--sans); color: var(--muted); }
+header .drops + .version { margin-top: 0.6rem; }
+
+/* ---- End of a game's page: the other games as small cards ---- */
+.minis { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 0.6rem; }
+.mini {
+  display: flex; align-items: center; gap: 0.8rem;
+  padding: 0.6rem 0.75rem; border: 1px solid var(--rule); border-radius: 0.85rem;
+  background: var(--surface); color: var(--fg); text-decoration: none; font-family: var(--sans);
+  transition: box-shadow 0.2s, border-color 0.2s;
+}
+.mini:hover { color: var(--fg); text-decoration: none; box-shadow: var(--shadow-hover); }
+.mini img { flex: none; width: 2.75rem; height: 2.75rem; border-radius: 0.55rem; }
+.mini b { display: block; font-weight: 600; font-size: 1rem; line-height: 1.3; }
+.mini small { display: block; font-size: 0.8rem; color: var(--muted); line-height: 1.35; }
+
+@media (prefers-reduced-motion: reduce) {
+  .game-card, .gc-go svg.i, .door, .door > svg.i, .mini, .overview summary::after, .compare summary::after { transition: none; }
+  .game-card:has(.gc-link:hover) { transform: none; }
+  .door:hover { transform: none; }
+}
+
+/* ==========================================================================
+   The same language across the rest of the site
+   ========================================================================== */
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+/* ---- Front page: the top ---- */
+.hero { margin-bottom: 1.35rem; }
+.hero h1 { font-size: clamp(2rem, 6vw, 3rem); letter-spacing: -0.03em; margin-bottom: 0.6rem; }
+.hero .intro { font-size: clamp(1.075rem, 3vw, 1.2rem); line-height: 1.45; max-width: 34rem; }
+/* The top: my name like a signature, then one sentence in my voice, set in the text face */
+.hero .signature { margin: 0 0 1.1rem; font: 650 0.8rem/1.3 var(--sans); letter-spacing: 0; text-transform: none; }
+.hero .signature a { color: var(--link); text-decoration: none; }
+.hero .signature a:hover { text-decoration: underline; }
+.hero .signature + h1 {
+  max-width: 22ch; margin: 0 0 0.9rem;
+  font-family: inherit; font-weight: 500; font-size: clamp(1.9rem, 5vw, 2.6rem); line-height: 1.18; letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+.game-card { scroll-margin-top: 1.5rem; }
+
+/* ---- Section headings: one size, one voice ---- */
+.about h2, .section-label, .more-games h2, #downloads h2, #links h2, .learn-next h2 {
+  margin: 0 0 1rem;
+  font: 650 1.55rem/1.2 var(--sans);
+  letter-spacing: -0.015em;
+  text-transform: none;
+  color: var(--fg);
+}
+#games, .about { margin-top: 4rem; }
+#games { margin-top: 0; }
+.section-intro { margin: -0.5rem 0 1.25rem; font-size: 1.02rem; color: var(--muted); }
+
+/* ---- Front page: the Experimental sign on a card ---- */
+.gc-head .badge { margin: 0 0 0.5rem; vertical-align: 0; }
+
+/* ---- Front page: other designers' games ---- */
+.others .others-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.9rem; }
+.others .others-list li.other {
+  padding: 1.15rem 1.35rem 1.2rem;
+  border: 1px solid var(--rule); border-radius: 1.1rem;
+  background: var(--surface); box-shadow: var(--shadow);
+}
+.others li.other:last-child { border-bottom: 1px solid var(--rule); }
+.others li.other { transition: box-shadow 0.2s, transform 0.2s; }
+.others li.other:hover { box-shadow: var(--shadow-hover); transform: translateY(-2px); }
+@media (prefers-reduced-motion: reduce) { .others li.other { transition: none; } .others li.other:hover { transform: none; } }
+.others li.other .kicker a { color: inherit; }
+.others li.other h3 { margin: 0 0 0.5rem; font: 650 1.2rem/1.3 var(--sans); }
+.others li.other h3 a { color: var(--fg); text-decoration: none; display: inline-flex; align-items: center; gap: 0.35rem; }
+.others li.other h3 a:hover { color: var(--link); }
+.others li.other h3 svg.i { width: 0.9em; height: 0.9em; color: var(--link); }
+.others li.other p { font-size: 1rem; }
+.others li.other p:last-of-type { margin-bottom: 0; }
+.others li.other .chips { margin-top: 0.9rem; }
+.chips .size { margin-left: 0.15rem; font-size: 0.78rem; color: var(--muted); }
+
+/* ---- Newsletter and feedback ---- */
+:is(form.newsletter, .newsletter-done) {
+  margin: 3rem 0 0; padding: 1.4rem 1.5rem 1.3rem;
+  border: 0; border-radius: 1.1rem;
+  background: var(--tint);
+  font-family: var(--sans); font-size: 0.95rem;
+}
+form.newsletter label { margin-bottom: 0.9rem; font-size: 1.02rem; font-weight: 500; line-height: 1.45; }
+.newsletter-row input {
+  padding: 0.65rem 0.9rem; border: 1px solid var(--rule); border-radius: 0.7rem;
+  background: var(--surface); font-family: var(--sans);
+}
+.newsletter-row input:focus { outline: 2px solid var(--link); outline-offset: 1px; border-color: transparent; }
+.newsletter-row button {
+  padding: 0.65rem 1.2rem; border-radius: 0.7rem; font-family: var(--sans); font-weight: 600;
+  color: #fff; background: var(--link);
+}
+@media (prefers-color-scheme: dark) { .newsletter-row button { color: #1d1c1a; } }
+:is(form.newsletter, .newsletter-done) small { display: block; margin-top: 0.75rem; font-size: 0.82rem; color: var(--muted); }
+.newsletter-done p { margin: 0; font-size: 1.02rem; line-height: 1.45; }
+.newsletter-done[hidden] { display: none; }
+.feedback { margin-top: 1.1rem; font-family: var(--sans); font-size: 0.9rem; }
+
+/* ---- The floating bars ---- */
+.jump-bar {
+  right: 1rem; bottom: 1rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--surface) 85%, transparent);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  box-shadow: var(--shadow-hover);
+  font-weight: 500;
+}
+.jump-bar a { padding: 0.6rem 1rem; transition: background 0.15s; }
+.jump-bar a:hover { background: var(--tint); }
+/* Four sections on the front page: one line on phones too */
+.jump-bar.sections a { white-space: nowrap; }
+@media (max-width: 30rem) { .jump-bar.sections a { padding: 0.6rem 0.75rem; } .jump-bar.sections .wide { display: none; } }
+/* Small phones: the bar spans the screen, so every section stays in view */
+@media (max-width: 24rem) {
+  .jump-bar.sections { left: 0.5rem; right: 0.5rem; bottom: 0.5rem; }
+  .jump-bar.sections a { flex: 1 1 auto; padding: 0.6rem 0.35rem; text-align: center; }
+}
+
+/* ---- A game's page: which player count ---- */
+.editions {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.8rem;
+  margin: 2.5rem 0 0; padding: 0; border: 0;
+  font-family: var(--sans); font-size: 0.9rem; color: var(--muted);
+}
+.seg { display: inline-flex; padding: 0.2rem; border-radius: 999px; background: var(--tint); }
+.seg a { padding: 0.35rem 0.9rem; border-radius: 999px; font-weight: 600; text-decoration: none; }
+.seg a[aria-current] { background: var(--surface); color: var(--fg); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1); }
+.seg a:not([aria-current]):hover { color: var(--link-hover); }
+
+/* ---- Contents ---- */
+.toc h2 { margin: 0 0 0.75rem; font: 600 0.88rem/1.4 var(--sans); letter-spacing: 0; text-transform: none; color: var(--muted); }
+.toc a { text-decoration: none; }
+.toc a:hover { text-decoration: underline; }
+.toc li::before { color: var(--muted); font-family: var(--sans); font-size: 0.85em; font-weight: 500; }
+@media (max-width: 77.99rem) {
+  .toc { padding: 1.1rem 1.25rem 1rem; border: 1px solid var(--rule); border-radius: 1.1rem; background: var(--surface); box-shadow: var(--shadow); }
+  .toc li { margin-bottom: 0.15rem; }
+}
+@media (min-width: 78rem) {
+  .toc { font-family: var(--sans); font-size: 0.86rem; }
+  .toc a { color: var(--muted); }
+  .toc a:hover { color: var(--link); text-decoration: none; }
+  .toc-more a { color: var(--link); }
+}
+
+/* ---- End of a page: downloads and links as rows ---- */
+.rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
+.rows .row {
+  display: flex; align-items: center; gap: 0.85rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--rule); border-radius: 0.9rem;
+  background: var(--surface); color: var(--fg); text-decoration: none;
+  font-family: var(--sans);
+  transition: box-shadow 0.2s, border-color 0.2s;
+}
+.rows .row:hover { color: var(--fg); text-decoration: none; box-shadow: var(--shadow-hover); border-color: transparent; }
+.rows .tag {
+  flex: none; min-width: 2.6rem; text-align: center;
+  font-size: 0.64rem; font-weight: 700; letter-spacing: 0; text-transform: none;
+  padding: 0.3rem 0.45rem; border-radius: 0.5rem; background: var(--tint); color: var(--link);
+}
+.row-text { flex: 1; min-width: 0; }
+.row-text b { display: block; font-weight: 600; font-size: 0.98rem; line-height: 1.35; }
+.row-text small { display: block; font-size: 0.82rem; color: var(--muted); line-height: 1.4; }
+.rows .row > svg.i { color: var(--link); width: 1.1rem; height: 1.1rem; }
+#downloads, #links, .more-games { margin-top: 3.5rem; }
+#downloads + #links { margin-top: 2.5rem; }
+.learn-next { margin-top: 4rem; }
+.learn-next .doors { margin-bottom: 0; }
+.learn .try { border-radius: 1rem; border-color: var(--rule); border-style: dashed; padding: 0.9rem 1.1rem; }
+.learn details.check { border-radius: 0.9rem; padding: 0.75rem 1rem; background: var(--surface); box-shadow: var(--shadow); }
+
+/* ---- Front page on wide screens: one wide column with one left edge; prose keeps its measure ---- */
+@media (min-width: 62rem) {
+  body:has(> header.hero) { max-width: 60rem; padding-left: 2rem; padding-right: 2rem; }
+  .hero .intro, .about > p, .section-intro, form.newsletter, .newsletter-done, .feedback { max-width: 40rem; }
+  .others .others-list { display: block; columns: 2; column-gap: 1rem; }
+  .others .others-list li.other { break-inside: avoid; margin-bottom: 1rem; }
+}
+.others .chips li { padding: 0; border: 0; }
+.others li.other .kicker a { text-decoration: none; }
+.others li.other .kicker a:hover { text-decoration: underline; }
+
+
+/* ---- Front page: show games by player count or type (radio buttons, no JavaScript) ---- */
+.filter {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem;
+  margin: 1rem 0 1.25rem; padding: 0; border: 0; min-width: 0;
+  font-family: var(--sans);
+}
+.filter input { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
+.filter label {
+  display: inline-flex; align-items: center; gap: 0.45rem; cursor: pointer;
+  padding: 0.38rem 0.6rem 0.38rem 0.9rem;
+  border: 1px solid var(--rule); border-radius: 999px; background: var(--surface);
+  font-size: 0.88rem; font-weight: 500; line-height: 1.3; color: var(--fg);
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+  user-select: none; -webkit-user-select: none;
+}
+.filter label:hover { border-color: var(--muted); }
+.filter .count {
+  min-width: 1.35rem; padding: 0.05rem 0.4rem; border-radius: 999px; text-align: center;
+  background: var(--tint); color: var(--link); font-size: 0.74rem; font-weight: 700;
+}
+.filter input:checked + label { background: var(--fg); border-color: var(--fg); color: var(--bg); }
+.filter input:checked + label .count { background: color-mix(in srgb, var(--bg) 20%, transparent); color: var(--bg); }
+.filter input:focus-visible + label { outline: 2px solid var(--link); outline-offset: 2px; }
+.filter-gap { width: 1px; height: 1.4rem; margin: 0 0.3rem; background: var(--rule); }
+@media (max-width: 34rem) {
+  .filter { gap: 0.35rem; margin: 0.7rem 0 1rem; }
+  .filter label { padding: 0.45rem 0.65rem; font-size: 0.85rem; }
+  .filter-gap, .filter .count { display: none; }
+}
+@supports not selector(:has(a)) { .filter { display: none; } }
+
+/* ---- Front page: the card's actions, the same on every card ---- */
+.acts { display: block; margin: 1.1rem 0 0; }
+.btns { display: grid; grid-template-columns: 1fr 1fr; gap: 0.55rem; }
+.btns.one { grid-template-columns: 1fr; }
+.btns .btn {
+  display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+  min-height: 2.75rem; padding: 0.55rem 0.9rem; border-radius: 0.75rem;
+  font: 600 0.95rem/1.2 var(--sans); text-decoration: none; text-align: center;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+.btns .btn svg.i { width: 1.1em; height: 1.1em; }
+.btns .btn-learn { background: var(--tint); border: 1px solid transparent; color: var(--link); }
+.btns .btn-learn:hover { background: var(--tint-strong); color: var(--link-hover); }
+.btns .btn-rules { background: var(--surface); border: 1px solid color-mix(in srgb, var(--link) 30%, var(--rule)); color: var(--link); }
+.btns .btn-rules:hover { border-color: var(--link); color: var(--link-hover); }
+.btns .btn:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+.quiet-links { display: flex; flex-wrap: wrap; gap: 0.3rem 1.2rem; margin: 0.75rem 0 0; font: 500 0.86rem/1.3 var(--sans); }
+.quiet-links a { display: inline-flex; align-items: center; gap: 0.35rem; color: var(--muted); text-decoration: none; }
+.quiet-links a:hover { color: var(--link); }
+.quiet-links a svg.i { width: 1.05em; height: 1.05em; }
+.quiet-links a:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; border-radius: 3px; }
+
+.door.slim { padding: 0.75rem 1rem; gap: 0.8rem; }
+.door.slim .door-ico { width: 2.2rem; height: 2.2rem; border-radius: 0.65rem; }
+.door.slim .door-ico svg.i { width: 1.15rem; height: 1.15rem; }
+.door.slim b { font-size: 0.98rem; }
+.door.slim small { font-size: 0.82rem; }
+.door.split { cursor: default; }
+.door.split:hover { transform: none; box-shadow: var(--shadow); }
+.pills { display: flex; flex-wrap: wrap; gap: 0.4rem; justify-content: flex-end; }
+.pills a {
+  padding: 0.35rem 0.8rem; border-radius: 999px; background: var(--tint);
+  font: 600 0.85rem/1.3 var(--sans); color: var(--link); text-decoration: none; white-space: nowrap;
+}
+.pills a:hover { background: var(--tint-strong); color: var(--link-hover); }
+.pills a:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+@media (max-width: 34rem) {
+  .door.split { grid-template-columns: auto 1fr; }
+  .door.split .pills { grid-column: 1 / -1; justify-content: flex-start; }
+}
+.door.main.split:hover { background: var(--tint); box-shadow: none; }
+.door.main.split .pills a { background: var(--surface); }
+.door.main.split .pills a:hover { background: var(--bg); }
+
+/* ---- Printing: the rules and facts on paper, without the parts that only work on screen ---- */
+@media print {
+  .game-intro, .skip-rules, .doors, .files-in, .drops, .editions, .filter, .compare,
+  form.newsletter, .newsletter-done, .feedback, .more-games, #downloads, #links, .learn-next .doors, .acts { display: none !important; }
+  .toc, .game-card, .others li.other, .rows .row, .learn details.check {
+    box-shadow: none !important; background: none !important;
+  }
+  .toc { padding: 0; border: 0; border-radius: 0; break-inside: avoid; }
+  .toc a { color: inherit; }
+  .stats, .game-card, .others li.other { break-inside: avoid; }
+  .game-card, .others li.other { border-color: #bbb; }
+  .kicker { color: #555; }
+}
+.rules table:focus-visible { outline: 2px solid var(--link); outline-offset: 4px; border-radius: 2px; }
+
+/* ---- Front page: a game card's "Inspired by" dropdown, the games behind it as a line ---- */
+.roots .stops { list-style: none; margin: 0 0 0.9rem; padding: 0; }
+.roots .stop { position: relative; padding: 0 0 0.75rem 1.7rem; }
+.roots .stop:last-child { padding-bottom: 0; }
+.roots .stop::before { content: ""; position: absolute; left: 0.5rem; top: 0; bottom: 0; width: 3px; background: var(--link); }
+.roots .stop:first-child::before { top: 0.7rem; }
+.roots .stop:last-child::before { bottom: auto; height: 0.7rem; }
+.roots .stop:only-child::before { display: none; }
+.roots .stop::after {
+  content: ""; position: absolute; left: 0.26rem; top: 0.36rem;
+  width: 0.7rem; height: 0.7rem; box-sizing: border-box; border-radius: 50%;
+  border: 2.5px solid var(--link); background: var(--surface);
+}
+.roots .stop.hub::after { left: 0.18rem; top: 0.28rem; width: 0.86rem; height: 0.86rem; border: 3px solid var(--link); box-shadow: 0 0 0 2px var(--surface), 0 0 0 3.5px var(--link); }
+.roots .drop-body .stop p { margin: 0; font-size: 0.96rem; line-height: 1.5; }
+.roots .drop-body .stop p.stop-head { margin-bottom: 0.1rem; font-size: 1rem; line-height: 1.4; }
+.roots .stop-name { font-weight: 700; }
+.roots .stop-by { margin-left: 0.35em; font: 0.8rem/1.4 var(--sans); color: var(--muted); }
+.roots .drop-body .stop p.stop-link { margin-top: 0.15rem; font: 600 0.82rem/1.4 var(--sans); }
+.roots .stop-link a { white-space: nowrap; }
+.roots .stop-link a svg.i { width: 0.85em; height: 0.85em; margin-left: 0.15em; vertical-align: -0.05em; }
+.roots .drop-body .stop p.also { margin-top: 0.15rem; font: 0.82rem/1.4 var(--sans); color: var(--muted); }
+.roots .stop p.also a { margin-left: 0; font: inherit; }
+
+/* ---- Front page: a few blog posts at the end of "How I design" ---- */
+.about .posts { margin-top: 2rem; max-width: 40rem; }
+.about .posts h3 { margin: 0 0 0.75rem; font: 650 1.2rem/1.3 var(--sans); }
+.about .posts ul { list-style: none; margin: 0; padding: 0; }
+.about .posts li { margin: 0 0 0.9rem; }
+.about .posts li a { font-weight: 600; }
+.about .posts li p { margin: 0.15rem 0 0; color: var(--muted); font-size: 1rem; }
+.about .posts svg.i, .about .posts-all svg.i { width: 0.8em; height: 0.8em; margin-left: 0.25rem; vertical-align: -0.05em; }
+.about .posts-all { margin: 1.1rem 0 0; }
+
+
+/* ---- The openings: one large sentence per game, and the pages around it ---- */
+/* One typeface, two weights. Every sentence starts out set the same way. */
+:root{--say:min(17.4vw,18svh,10.5rem)}
+body{font-size:1.0625rem;line-height:1.58;-webkit-font-smoothing:antialiased}
+em,i,.gc-sec span,.for-you,.for-you p,.tagline{font-style:normal!important}
+h1,h2,h3,h4,b,strong,summary{font-weight:700}
+.g-knocklin,body[data-g=knocklin]{--a:#8447fa;--b:#8447fa;--ink:#fff}.g-jugglin,body[data-g=jugglin]{--a:#0a9cab;--b:#74d55d;--ink:#001a1c}.g-peelin,body[data-g=peelin]{--a:#ffd858;--b:#ff974d;--ink:#1c0c00}
+.g-slamlin,body[data-g=slamlin]{--a:#040412;--b:#3030bd;--ink:#fff}.g-dopplin,body[data-g=dopplin]{--a:#9757ee;--b:#f68c5c;--ink:#12021f}.g-grapplin,body[data-g=grapplin]{--a:#ff3130;--b:#ff3130;--ink:#180000}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+.stage{--pad:clamp(16px,2.8vw,44px);position:relative;z-index:5;overflow:hidden;width:100vw;margin:-3rem calc(50% - 50vw) 2.5rem;height:calc(100svh - 76px);min-height:470px;display:flex;flex-direction:column;color:var(--ink);background:linear-gradient(100deg,var(--a),var(--b));user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;view-transition-name:stage}
+.stage .bar{flex:none;display:flex;align-items:center;gap:clamp(14px,2vw,28px);padding:20px var(--pad) 22px;font-weight:600;font-size:16px;line-height:1.2;position:relative;z-index:4}
+.stage .bar h1{margin:0 auto 0 0;font-size:0;line-height:0}.stage .bar svg{height:22px;width:auto;fill:currentColor;display:block}
+.stage .bar a{white-space:nowrap;color:inherit;text-decoration:none;padding:12px 0;margin:-12px 0}
+.stage .act{position:relative;flex:1;min-height:0;margin:0 var(--pad);cursor:pointer;touch-action:pan-y;outline-offset:6px}
+.stage .txt,.stage .txt,.stage .fit{font-weight:800;font-size:var(--say);line-height:.92;letter-spacing:-.04em}
+.stage .txt{margin:0;text-wrap:balance}.stage .txt .w,.stage .txt i{display:inline-block;font-style:normal;white-space:pre}
+.stage .foot{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px 24px;height:104px;padding:8px var(--pad) 12px;position:relative;z-index:4}
+.stage .foot p{margin:0;font-weight:500;font-size:18px;line-height:1.35;max-width:32em;text-wrap:pretty}
+.stage button.b{flex:none;font:600 17px/1.2 Archivo,Arial,sans-serif;letter-spacing:0;color:var(--ink);background:none;border:2px solid currentColor;border-radius:0;padding:12px 18px;min-height:48px;cursor:pointer}
+.stage button.b:focus-visible,.stage a:focus-visible,.stage .act:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+@media(hover:hover){.stage button.b:hover{background:var(--ink);color:var(--a);border-color:var(--ink)}.stage .bar a:hover{text-decoration:underline}}
+@media(max-width:34rem){.stage .foot p{font-size:17px}.stage button.b{padding:11px 14px;font-size:16px}.stage .bar svg{height:16px}.stage .bar{gap:14px;font-size:15px}}
+
+.stage .txt .l{display:block;white-space:nowrap}
+.g-knocklin .txt{transform-origin:0 0}.g-knocklin .txt i{transition:transform .32s cubic-bezier(.3,1.9,.4,1);transform-origin:50% 60%}
+.stage .q{position:relative}.stage .q b,.stage .q u{font-weight:inherit;text-decoration:none;display:block}.stage .q b{clip-path:inset(-10% -10% 33% -10%)}.stage .q u{position:absolute;inset:0;clip-path:inset(67% -10% -10% -10%)}
+.stage .big{position:absolute;background:var(--ink)}
+.g-jugglin .act{touch-action:pan-y}.g-jugglin .fool{position:relative;z-index:3;cursor:grab;touch-action:none}.g-jugglin .fool:active{cursor:grabbing}
+.stage .new{animation:in .45s both}@keyframes in{from{opacity:0}}
+.g-dopplin .act{clip-path:inset(0 -200px 0 -200px)}
+.stage .dop{position:absolute;left:0;top:0}
+.stage .dop .txt{text-wrap:nowrap;transform-origin:0 0;transition:transform .6s cubic-bezier(.3,1.25,.4,1)}.g-dopplin .nt{white-space:pre}
+.stage .dop .txt.answer{color:transparent;transition:transform .6s cubic-bezier(.3,1.25,.4,1),color .3s .2s}.stage .answer .no{color:var(--ink)}
+.stage button.way{position:absolute;left:0;top:0;transition:transform .6s cubic-bezier(.3,1.25,.4,1)}
+
+.stage.jolt{animation:jolt .32s}@keyframes jolt{20%{transform:translateY(14px)}50%{transform:translateY(-8px)}80%{transform:translateY(4px)}}
+
+/* Front page: six sentences at rest, nothing given away */
+body:has(>header.hero){max-width:74rem;padding:2.2rem clamp(16px,2.8vw,44px) 4rem}
+.hero{margin:0 0 clamp(2.6rem,7vw,5rem)}
+.hero .signature{font-size:1rem;margin:0 0 1rem;font-weight:600}.hero .signature a{color:var(--fg)}
+.hero .signature+h1{font-size:clamp(1.5rem,2.6vw,2rem);font-weight:600;line-height:1.2;letter-spacing:-.015em;max-width:24em;margin:0 0 .6rem}
+.hero .intro{font-size:1.0625rem;line-height:1.5;max-width:38em}
+.six{list-style:none;margin:0 calc(-1*clamp(16px,2.8vw,44px));padding:0}
+.six .say{display:block;font-weight:800;font-size:clamp(2.7rem,8.6vw,6.6rem);line-height:.94;letter-spacing:-.04em;text-wrap:balance}
+.six .of{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem 1rem;margin-top:1.1rem;font-size:1rem;line-height:1.4;color:var(--muted)}
+.six .of img{width:7.4rem;height:auto;display:block;border-radius:.3rem}
+.others .others-list li.other,.others li.other{border:0!important;box-shadow:none!important;background:none!important;padding:0 0 1.4rem!important;transform:none!important;margin:0!important}
+.others li.other h3{font-size:1.0625rem;margin:0 0 .25rem}
+::view-transition-group(stage){animation-duration:.5s;animation-timing-function:cubic-bezier(.3,.9,.3,1)}
+@media(prefers-reduced-motion:reduce){.stage *,.stage{animation:none!important;transition:none!important}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+@media print{.stage{height:auto!important;min-height:0!important}.stage .act,.stage .foot,.stage .bar a{display:none!important}}
+
+/* One page. The sentence rests on the same paper as the text and only takes its color when touched. */
+:root{--say:min(17.4vw,15.5svh,10.5rem);--edge:max(clamp(16px,2.8vw,44px),calc(50vw - 37rem))}
+.stage{--pad:var(--edge);height:clamp(560px,100svh - 3.2rem,860px);min-height:0;margin-bottom:0;background:var(--bg);color:var(--fg);transition:color .3s}
+.stage::before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,var(--a),var(--b));clip-path:circle(0 at calc(var(--edge) + 60px) 38px);transition:clip-path .6s cubic-bezier(.4,0,.2,1)}
+.stage.on{color:var(--ink)}.stage.on::before{clip-path:circle(150vmax at calc(var(--edge) + 60px) 38px)}
+/* the color waits in the logo, as on the front page */
+.stage .bar h1{position:relative;padding:9px 12px;margin-top:-9px;margin-bottom:-9px;border-radius:.3rem;background:linear-gradient(100deg,var(--a),var(--b));color:#fff;transition:background .3s,color .3s}.stage .bar svg{height:16px}.stage.on .bar h1{color:var(--ink);background:none}.stage .bar{transition:opacity .25s}.stage.hold .act{clip-path:inset(0 -100vw -100vh)!important}
+@media(max-width:34rem){.stage .bar h1{padding:8px 9px}.stage .bar svg{height:12px}}
+.stage .big{background:currentColor}.stage .answer .no{color:inherit}
+.stage.on .answer .no{color:var(--ink)}
+.stage button.b{color:inherit}.stage button.b:focus-visible,.stage a:focus-visible,.stage .act:focus-visible{outline-color:currentColor}
+@media(hover:hover){.stage button.b:hover{background:var(--fg);color:var(--bg);border-color:var(--fg)}.stage.on button.b:hover{background:var(--ink);color:var(--a);border-color:var(--ink)}}
+.stage .bar{padding-top:26px;padding-bottom:clamp(18px,4svh,40px)}
+.stage .foot{height:92px}
+.stage .foot p{font-variant-numeric:tabular-nums}
+.g-dopplin .act{clip-path:none;touch-action:manipulation}.stage .txt.grow{transform-origin:0 0;text-wrap:wrap;overflow-wrap:normal;word-break:normal;hyphens:none}
+.stage .pc{transform-origin:0 0}
+.stage .txt.over{position:absolute;left:0;top:0}
+
+
+/* The foot of the opening: the facts and the way in, on the same sheet as the sentence */
+html{overflow-x:clip}
+.stage .ess{flex:none;position:relative;z-index:4;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:1.1rem 2.5rem;margin:0 var(--pad);padding:1.15rem 0 1.7rem;border-top:2px solid currentColor;user-select:text;-webkit-user-select:text}
+.stage .stats{margin:0!important}.stage .stats dt{color:inherit;opacity:.72}
+.stage .ways{display:flex;gap:.7rem}
+.stage .ways a{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:52px;padding:.7rem 1.35rem;border:2px solid currentColor;color:inherit;font-weight:650;font-size:1.0625rem;line-height:1.2;text-decoration:none;white-space:nowrap;transition:background .3s,color .3s}
+.stage .ways .go-learn{border-color:transparent;background:linear-gradient(100deg,var(--a,var(--fg)),var(--b,var(--fg))) border-box;color:var(--ink,var(--bg))}
+.stage.on .ways .go-learn{border-color:currentColor;background:none;color:inherit}
+.stage.done .ways .go-learn{background:var(--ink);border-color:var(--ink);color:var(--a);animation:ready .5s .25s}
+@keyframes ready{40%{transform:translateY(-6px)}}
+.g-jugglin.done .ways .go-learn,.g-peelin.done .ways .go-learn,.g-dopplin.done .ways .go-learn,.g-grapplin.done .ways .go-learn{color:#fff}
+@media(hover:hover){.stage .ways a:hover{text-decoration:underline;text-underline-offset:.2em}}
+.stats{border:0!important;gap:.9rem 2.2rem!important;margin:0 0 1.5rem!important;padding:0!important;display:flex!important;flex-wrap:wrap}
+.stats div{border:0!important;padding:0!important;margin:0!important;flex:none!important}.stats .need{flex:1 1 14rem!important}
+.stats dt{font-size:.94rem!important;color:var(--muted);font-weight:500!important;margin:0 0 .1rem}
+.stats dd{font-size:1.19rem!important;font-weight:650!important;line-height:1.3!important;margin:0!important}
+header .kicker{color:var(--muted);font-weight:500;font-size:1rem;margin:0 0 1.9rem}
+@media(max-width:40rem){.stage .ess{gap:.85rem;padding:.9rem 0 1.15rem}.stage .stats{gap:.55rem 1.5rem!important;width:100%}.stage .stats .need{flex:1 1 100%!important}.stage .stats .need dt{display:none}.stage .stats dt{font-size:.875rem!important}.stage .stats dd{font-size:1.0625rem!important}.stage .stats .need dd{font-weight:500!important;font-size:1rem!important}.stage .ways{width:100%}.stage .ways a{flex:1;padding:.6rem .8rem}}
+
+/* Below it, my own words answer: a wide sheet with one left edge, the same as the sentence's */
+.wide{box-sizing:border-box;width:100vw;margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);padding-left:var(--edge);padding-right:var(--edge)}
+.lead{padding-top:clamp(2.6rem,6vw,5rem);padding-bottom:clamp(2.8rem,6.5vw,5.5rem)}
+.lead .game-intro{margin:0;display:grid;gap:2.6rem}
+.lead .game-intro h2{font-size:1.0625rem;font-weight:650;letter-spacing:0;margin:0 0 .8rem;color:var(--muted)}
+.lead .why p:first-of-type{font-size:clamp(1.75rem,3.7vw,3rem);line-height:1.1;letter-spacing:-.032em;font-weight:750;text-wrap:pretty;margin:0 0 1.5rem;max-width:21em}
+.lead .game-intro p{font-size:clamp(1.125rem,1.35vw,1.25rem);line-height:1.55;margin:0 0 .9rem;max-width:36em}
+.lead .game-intro .for-you{border:0;padding:0;margin:0}
+@media(min-width:62rem){.lead .game-intro:has(.for-you){grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:clamp(3rem,6vw,6rem)}}
+
+/* The deck: what to take out, and a few cards worth knowing */
+.deck{padding-top:clamp(2.4rem,5vw,4.2rem);padding-bottom:clamp(2.6rem,5.5vw,4.6rem);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);background:color-mix(in srgb,var(--c,var(--fg)) 5%,var(--bg));display:grid;gap:1.6rem;scroll-margin-top:0}
+.deck h2,.rules-head>h2,.story h2{font-size:clamp(1.9rem,4vw,2.75rem);font-weight:800;letter-spacing:-.035em;line-height:1.05;margin:0 0 .8rem}
+.deck-say p{font-size:1.125rem;line-height:1.5;margin:0;max-width:34em}
+.pack{display:grid;grid-auto-flow:dense;grid-template-columns:repeat(13,minmax(0,1fr));gap:clamp(2px,.45vw,6px);margin:0 0 1.6rem;max-width:46rem}
+.pc{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.1em;aspect-ratio:5/7.4;border-radius:clamp(2px,.4vw,5px);background:var(--card);color:var(--card-ink);box-shadow:inset 0 0 0 1px var(--card-edge);font-size:clamp(.8rem,1.75vw,1.12rem);line-height:1;transition:opacity .5s,transform .5s cubic-bezier(.3,1.3,.4,1),box-shadow .2s;cursor:default}
+.pc b{font-weight:750;letter-spacing:-.05em}.pc i{font-size:.86em;line-height:1}.pc.red,.pick.red{color:var(--card-red)}
+.pc.box{opacity:.26;transform:scale(.86);box-shadow:inset 0 0 0 1px var(--card-edge)}
+.pack.whole .pc.box{opacity:1;transform:none}
+.pc.hit{box-shadow:inset 0 0 0 2px var(--c,var(--card-ink));transform:translateY(-14%);cursor:pointer}
+.pack .pc{grid-area:var(--y)/var(--x)}
+.pack[data-order=all] .pc,.pack[data-order=s] .pc[data-s=s],.pack[data-order=h] .pc[data-s=h]{grid-column:var(--o,var(--x))}
+.cap{grid-area:var(--y)/1/auto/-1;font-size:.94rem;line-height:1.35;color:var(--muted);margin-bottom:.1rem}.cap:not(:first-child){margin-top:.9rem}
+.ends{display:flex;gap:.6rem;white-space:nowrap;max-width:46rem;margin:0 0 .75rem;font-size:.94rem;color:var(--muted)}
+.picks{list-style:none;margin:0;padding:0;display:grid;gap:1.3rem}
+.picks li{display:grid;grid-template-columns:auto 1fr;gap:1rem;align-items:start}
+.pick{font:750 1.35rem/1 Archivo,Arial,sans-serif;width:3.5rem;height:4.9rem;padding:0;border:1px solid var(--card-edge);border-radius:.4rem;background:var(--card);color:var(--card-ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.2rem;letter-spacing:-.04em;cursor:pointer;transition:transform .25s cubic-bezier(.3,1.4,.4,1),box-shadow .2s}
+.pick i{font-size:1.15rem;line-height:1;letter-spacing:0}.pick[data-m=Joker] i{font-size:.75rem;font-weight:650}
+.pick:focus-visible{outline:3px solid var(--fg);outline-offset:3px}
+.pick-text h3{font-size:1.25rem;font-weight:750;letter-spacing:-.018em;line-height:1.2;margin:0 0 .35rem}.pick-text p{margin:0;font-size:1.0625rem;line-height:1.5;max-width:34em}
+.deck.js .picks{display:grid;grid-template-columns:repeat(4,3.5rem) 1fr;grid-template-rows:auto 1fr;gap:.95rem .7rem}
+.deck.js .picks li{display:contents}.deck.js .pick{grid-row:1}
+.deck.js .pick-text{grid-row:2;grid-column:1/-1;visibility:hidden;grid-area:2/1/3/-1;opacity:0}
+.deck.js .now .pick-text{visibility:visible;opacity:1;transition:opacity .3s}
+.deck.js .now .pick{transform:translateY(-6px);box-shadow:0 0 0 2px var(--c,var(--card-ink)),0 8px 16px rgb(0 0 0/.16)}
+@media(hover:hover){.pick:hover{transform:translateY(-4px)}}
+@media(min-width:62rem){.deck{grid-template-columns:minmax(0,1fr) minmax(0,1.75fr);gap:clamp(3rem,6vw,6rem)}}
+
+/* The rules: who for, the files, and the contents always at hand */
+main.staged{margin-top:clamp(2.8rem,6vw,4.6rem);position:relative}
+.rules-head{margin:0 0 1.6rem}.rules-head>h2{margin-bottom:1.1rem}
+.rules-head .mini-label,.rules-head .tag{display:none}
+.rules-head .chips{gap:.1rem 1.5rem}.rules-head .chips a{border:0;background:none;padding:.7rem 0;min-height:44px;box-sizing:border-box;color:var(--link);font-size:1.0625rem;font-weight:550;text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1px}
+.rules-head .chips a[href$=".pdf"]::after{content:"(PDF)";margin-left:-.2em}
+.rules-head .version{margin:.5rem 0 0;font-size:.94rem}.rules-head .chips-note{font-size:.94rem;margin:.3rem 0 0}.rules-head .drops{margin-top:.9rem}
+.editions{margin:0 0 1rem;gap:.7rem 1rem;font-size:1.0625rem;color:var(--fg);font-weight:550}
+.seg{padding:0;border-radius:0;background:none;border:2px solid var(--fg)}.seg a{display:inline-flex;align-items:center;min-height:44px;box-sizing:border-box;padding:.5rem 1.1rem;border-radius:0;color:var(--fg)}
+.seg a[aria-current]{background:var(--fg);color:var(--bg);box-shadow:none}
+.toc-rail{display:contents}
+@media(min-width:78rem){main.staged .toc-rail{display:block;position:absolute;top:0;bottom:0;left:-17rem;width:14rem}main.staged .toc{position:sticky;top:2rem;left:auto;max-height:calc(100vh - 4rem)}}
+@media(max-width:77.99rem){.toc li{padding-top:.2rem;padding-bottom:.2rem}}
+.story{margin-top:3.5rem;padding-top:2.4rem;border-top:1px solid var(--rule)}.story p{font-size:1.125rem;line-height:1.6}
+.rules h2{font-size:clamp(1.5rem,3vw,1.9rem);font-weight:800;letter-spacing:-.03em;line-height:1.1}
+.rules h3{font-size:1.25rem;letter-spacing:-.015em}
+.jump-bar{border-radius:0;font-size:.94rem}.jump-bar a{padding:.8rem 1rem}
+@media print{.wide{width:auto;margin:0;padding:0}.deck,.story,.stage .ways{display:none!important}.toc-rail{display:contents!important}}
+
+/* Front page: the headline on the left, what makes you curious and the facts on the right */
+body:has(>header.hero){max-width:none;padding-left:var(--edge);padding-right:var(--edge)}
+#games>.section-label{font-size:1.0625rem;font-weight:650;letter-spacing:0;margin:0 0 .9rem;color:var(--muted)}
+.hero{margin-bottom:clamp(2rem,4.5vw,3.4rem)}
+.six{margin:0 calc(-1*var(--edge))}
+
+/* one ink for text and links, one kind of edge */
+body{--link:var(--c,var(--fg));--link-hover:var(--fg)}
+.toc,.door,.overview summary,.overview .drop-body,.others li,form.newsletter{border-radius:0!important;box-shadow:none!important}
+.door .door-ico{border-radius:0;box-shadow:none}
+
+/* each game keeps its logo color all the way down, darkened just enough to read as text */
+body[data-g=knocklin]{--c:#7a3df5}body[data-g=jugglin]{--c:#08727d}body[data-g=peelin]{--c:#a84300}body[data-g=slamlin]{--c:#3030bd}body[data-g=dopplin]{--c:#8440dd}body[data-g=grapplin]{--c:#d01413}
+@media(prefers-color-scheme:dark){body[data-g=knocklin]{--c:#b08cff}body[data-g=jugglin]{--c:#5fd0b0}body[data-g=peelin]{--c:#ffb35c}body[data-g=slamlin]{--c:#9a9aff}body[data-g=dopplin]{--c:#c39bff}body[data-g=grapplin]{--c:#ff7a78}}
+body[data-g]{--tint:color-mix(in srgb,var(--c) 8%,transparent);--tint-strong:color-mix(in srgb,var(--c) 15%,transparent)}
+body[data-g] header .kicker,.rules .header-section-number{color:var(--link)}
+
+/* front page rows: the headline opens the game, "Learn" and "Rules" go straight there */
+.six li{position:relative;padding:clamp(1.35rem,2.3vw,2rem) var(--edge) clamp(1.35rem,2.3vw,2rem);border-top:1px solid var(--rule);display:grid;grid-template-columns:minmax(0,1fr);gap:.95rem;transition:color .25s}
+.six li:last-child{border-bottom:1px solid var(--rule)}
+.six .say{font-size:clamp(2.55rem,11.6vw,4rem);line-height:.95}.six .w{display:inline-block}
+.six .arr{display:inline-block;margin-left:.16em;white-space:nowrap}.six .arr svg.i{width:.62em;height:.62em;vertical-align:-.02em;stroke-width:2.9;transition:transform .25s}
+.six .go{color:inherit;text-decoration:none}.six .go::after{content:"";position:absolute;inset:0}
+.six .go:focus-visible{outline:0}.six li:has(.go:focus-visible){outline:3px solid currentColor;outline-offset:-3px}
+.six .of{display:flex;align-items:center;gap:1rem;margin:0}.six .of img{width:7.4rem}
+.six .hook{margin:0 0 .85rem;font-size:1.125rem;line-height:1.42;font-weight:500;max-width:34em;text-wrap:pretty}
+.six dl{display:flex;flex-wrap:wrap;gap:.3rem 1.25rem;margin:0 0 .4rem}.six dl div{display:flex;gap:.4em;align-items:baseline}.six dt{color:var(--muted);font-size:1rem}.six dd{margin:0;font-weight:650;font-size:1rem}
+.six .facts{margin:0;font-size:1rem;line-height:1.45;color:var(--muted)}
+.six .to{display:flex;gap:1.6rem;margin:.35rem 0 -.6rem}
+.six .learn{position:relative;z-index:1;display:inline-flex;align-items:center;min-height:44px;color:inherit;font-size:1.0625rem;font-weight:650;text-underline-offset:.22em}
+.six .learn:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.six li:active{background:linear-gradient(100deg,var(--a),var(--b));color:var(--ink)}.six li:active :is(dt,.facts){color:inherit}
+@media(hover:hover){.six li:hover{background:linear-gradient(100deg,var(--a,var(--fg)),var(--b,var(--fg)));color:var(--ink,var(--bg));border-color:transparent}.six li:hover :is(dt,.facts,.learn){color:inherit}.six li:hover .arr svg.i{transform:translateX(.16em)}}
+@media(min-width:62rem){.six li{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:clamp(3rem,6vw,6rem)}.six .more{grid-column:2;grid-row:1/3}.six .say{font-size:clamp(3.4rem,5.1vw,4.9rem)}.six .hook{font-size:1.1875rem}}
+
+/* the button beside the last line of an opening */
+@media(max-width:40rem){.stage .foot{height:88px;align-items:center;padding-bottom:10px}}
+.stage .txt.rest{white-space:normal}
+/* a game without its own opening shows its tagline at rest */
+.stage.still{height:auto;user-select:text;-webkit-user-select:text}
+.stage.still .act{flex:none;cursor:auto;padding-bottom:clamp(1.6rem,5svh,3.4rem)}
+.stage.still .bar h1:has(img){background:none;padding:0;margin:0 auto 0 0}
+.stage .bar h1 img{width:7.4rem;height:auto;display:block;border-radius:.3rem}
+.six .of .badge{margin-right:auto}
+.preview{position:relative;z-index:6}
+.preview+.stage{margin-top:0;height:clamp(540px,100svh - 8.4rem,860px)}.preview+.stage.still{height:auto}
+@view-transition{navigation:auto}
+
+
+
+/* The tagline by the name, where the opening plays with another sentence */
+/* The first hint, under the sentence. Taps on it count for the sentence. */
+.stage .foot button.b{margin-left:auto}
+.stage.near .foot p{position:absolute;left:var(--pad);right:var(--pad);font-size:clamp(1.125rem,1.6vw,1.375rem);pointer-events:none}
+.stage.near .foot{pointer-events:none}.stage.near .foot button.b{pointer-events:auto}
+@media(max-width:40rem){.stage .stats .kind{display:none}.stage .stats .need dd[data-kind]::before{content:attr(data-kind) " · "}}
+/* The Jokers belong to no suit, so they lie apart and say what happens to them */
+.pack:not(:has(.cap)) .pc[style*="--y:5"]{margin-top:1.15rem}
+.jk{grid-area:5/var(--x)/auto/-1;align-self:center;margin:1.15rem 0 0 .5rem;font-size:1rem;line-height:1.3;color:var(--muted)}
+.tap{display:none;margin:0 0 1rem;font-weight:650;font-size:1.0625rem}.deck.js .tap{display:block}
+.pick{box-shadow:0 1px 2px rgb(0 0 0/.12),0 4px 10px rgb(0 0 0/.1)}
+@media(min-width:76rem){.stage .ess{flex-wrap:nowrap}.stage .stats{flex:1 1 0;min-width:0;gap:.9rem clamp(1.3rem,2.2vw,2.2rem)!important;flex-wrap:nowrap}.stage .stats .need{flex:0 1 auto!important;min-width:9rem}.stage .stats div:not(.need){white-space:nowrap}.stage .ways{flex:none}}
+@media(max-width:22.5rem){.stage .bar{gap:10px;font-size:14px}.stage .bar svg{height:10px}.stage .bar h1{padding:8px}}
+
+/* ---- Front page, one part at a time ---- */
+.hero .signature+h1{font-size:clamp(1.75rem,3.1vw,2.6rem);font-weight:700;line-height:1.12;letter-spacing:-.028em;margin-bottom:.8rem;text-wrap:balance}
+/* Below the games: a heading on the left, what belongs to it on the right, a line between the parts */
+.hero~main>.about{margin:0;padding:clamp(2.6rem,5vw,4.4rem) 0}
+.hero~main>.about+.about{border-top:1px solid var(--rule)}
+.hero~main .about h2{font-size:clamp(1.75rem,3.1vw,2.6rem);font-weight:750;letter-spacing:-.032em;line-height:1.08;margin:0 0 .7rem}
+.hero~main .section-intro{margin:0 0 1.8rem;font-size:1.0625rem;line-height:1.5}
+.hero~main .others .others-list{display:grid;columns:auto;gap:2rem clamp(1.6rem,3vw,3rem)}
+.hero~main .others li.other{padding:0!important}
+.hero~main .others .kicker{font-size:1rem;font-weight:500;color:var(--muted);margin:0 0 .15rem}
+.hero~main .others li.other h3{font-size:1.375rem;font-weight:700;letter-spacing:-.02em;line-height:1.2;margin:0 0 .5rem}
+.hero~main .others li.other h3 a{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.18em}
+.hero~main .others li.other p:not(.kicker){font-size:1.0625rem;line-height:1.5}
+.hero~main #about>p{font-size:1.125rem;line-height:1.55;margin:0 0 1rem}
+.hero~main .posts h3{font-size:1.375rem;font-weight:700;letter-spacing:-.02em}
+.hero~main .posts li{margin-bottom:1.15rem}
+.hero~main .posts li a{font-size:1.0625rem;line-height:1.4}
+.hero~main>form.newsletter,.hero~main>.newsletter-done{max-width:none;margin:0;padding:clamp(2.2rem,4vw,3.4rem) 0 0;border:0;border-top:1px solid var(--rule);background:none}
+.hero~main>form.newsletter label{font-size:1.375rem;font-weight:700;letter-spacing:-.02em;line-height:1.25;max-width:17em;text-wrap:balance}
+.newsletter-row input,.newsletter-row button{border-radius:0!important;min-height:48px}
+.hero~main>.feedback{margin:1.4rem 0 0;font-size:1.0625rem;line-height:1.5}
+@media(min-width:48rem){.hero~main .others .others-list{grid-template-columns:1fr 1fr}}
+@media(min-width:62rem){
+.hero~main>.about,.hero~main>form.newsletter{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.75fr);column-gap:clamp(3rem,6vw,6rem);align-items:start}
+.hero~main>.about>*{grid-column:2;max-width:42rem}.hero~main>.about>h2,.hero~main>.about>.section-intro{grid-column:1}
+.hero~main>.others{grid-template-rows:auto 1fr}.hero~main>.others>.others-list{grid-row:1/3;max-width:none}
+.hero~main>#about{grid-template-rows:auto}.hero~main>#about>h2{grid-row:1/9}
+.hero~main>form.newsletter label{grid-row:1/3}.hero~main>form.newsletter>:not(label){grid-column:2;max-width:42rem}
+.hero~main>.feedback,.hero~main>.newsletter-done{max-width:none;padding-left:calc((var(--w) - clamp(3rem,6vw,6rem))/2.75 + clamp(3rem,6vw,6rem))}}
+
+/* ---- Game pages, one part at a time ---- */
+/* From the deck on, one grid: the contents on the left, everything to read on the right */
+@media screen and (min-width:62rem){
+main.staged{--gap:clamp(3rem,6vw,6rem);box-sizing:border-box;width:100vw;margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);padding-left:calc(var(--edge) + (100vw - 2*var(--edge) - var(--gap))/2.75 + var(--gap));padding-right:var(--edge)}
+main.staged>*{max-width:42rem}}
+@media screen and (min-width:78rem){
+main.staged .toc-rail{left:var(--edge);width:16rem}main.staged .toc{padding-left:0;padding-right:0;font-size:1rem}}
+@media(hover:none){.rules a.self::after{content:none}}
+.overview summary{min-height:44px;box-sizing:border-box;font-size:1rem;font-weight:550;padding:.5rem .95rem;color:var(--fg);border:1px solid var(--muted)}
+.rules-head .drops{margin:0 0 .6rem}.rules-head .editions{margin-bottom:.8rem}
+.overview .drop-body p{font-size:1.0625rem}
+/* Files, links and the other games: plain lists, a line between the entries */
+#downloads h2,#links h2,.more-games h2{font-size:clamp(1.5rem,3vw,1.9rem);font-weight:800;letter-spacing:-.03em;line-height:1.1;margin:0 0 .9rem}
+.rows,.minis{gap:0;border-bottom:1px solid var(--rule)}
+.rows .row,.mini{border:0;border-top:1px solid var(--rule);border-radius:0;background:none;box-shadow:none;padding:.95rem 0;min-height:44px}
+.rows .row:hover,.mini:hover{box-shadow:none;border-color:var(--rule)}:is(.row,.mini):hover b{text-decoration:underline;text-underline-offset:.2em}
+.rows .tag{background:none;padding:0;width:2.6rem;text-align:left;font-size:.94rem;font-weight:500;letter-spacing:0;color:var(--muted)}
+.row-text b,.mini b{font-size:1.125rem;font-weight:650;letter-spacing:-.01em}.row-text small,.mini small{font-size:.94rem}
+.mini{gap:1rem}.mini img{width:5.8rem;height:auto;border-radius:.3rem}
+@media(min-width:48rem){.minis{grid-template-columns:1fr 1fr;column-gap:2rem}}
+.chips a{border-radius:0}
+/* The newsletter looks the same here as on the front page */
+main:not(.hero~main)>form.newsletter,main:not(.hero~main)>.newsletter-done{margin-top:3.5rem;padding:2rem 0 0;border:0;border-top:1px solid var(--rule);background:none}
+main:not(.hero~main)>form.newsletter label{font-size:1.375rem;font-weight:700;letter-spacing:-.02em;line-height:1.25;text-wrap:balance}
+main>.feedback{margin-top:1.4rem;font-size:1rem;line-height:1.5}form.newsletter small{font-size:.94rem}
+.site-footer{font-size:.94rem}
+.mini small{white-space:nowrap}
+.roots .drop-body .stop p{font-size:1.0625rem}.roots .drop-body .stop p.stop-link{font-size:1rem;margin-top:.3rem}.roots .drop-body .stop p.also{font-size:.94rem}
+@media screen and (min-width:62rem){main.staged~.site-footer{--gap:clamp(3rem,6vw,6rem);box-sizing:border-box;width:calc(100vw - 2*var(--edge));margin-left:calc(50% - 50vw + var(--edge));padding-left:calc((100vw - 2*var(--edge) - var(--gap))/2.75 + var(--gap))}}
+.hero~main .others li.other h3 a{display:inline}.hero~main .others li.other h3 svg.i{margin-left:.35rem;vertical-align:-.08em}
+@media print{.stage .bar{padding:0 0 1rem}.stage .bar h1{background:none!important;color:#000!important;padding:0}.stage .bar svg{height:22px}.stage::before{display:none}.stage .ess{margin:0}}
+@media print{.stage{margin:0!important;width:auto;overflow:visible}.stage .bar h1{margin:0}}
+
+/* ---- Learning pages: the same bar, scale and grid as the game's page ---- */
+.learn-head{padding-top:26px;padding-bottom:clamp(2.2rem,5vw,3.6rem)}
+.learn-head .bar{display:flex;align-items:center;gap:clamp(14px,2vw,28px);font-weight:600;font-size:16px;line-height:1.2;margin:0 0 clamp(18px,4svh,40px)}
+.learn-head .bar a{color:inherit;text-decoration:none;white-space:nowrap;padding:12px 0;margin:-12px 0}
+.learn-head .bar .name{margin:0 auto 0 0;padding:9px 12px;border-radius:.3rem;background:linear-gradient(100deg,var(--a),var(--b));color:#fff;font-size:0;line-height:0}
+.learn-head .bar .name:has(img){padding:0;background:none}.learn-head .bar .name img{width:7.4rem;height:auto;display:block;border-radius:.3rem}
+.learn-head .bar svg{height:16px;width:auto;fill:currentColor;display:block}
+@media(hover:hover){.learn-head .bar a:hover{text-decoration:underline;text-underline-offset:.2em}}
+.learn-head h1{margin:0 0 clamp(1.4rem,3vw,2.4rem);font-size:var(--say);font-weight:800;line-height:.92;letter-spacing:-.04em}
+.learn-head .intro{margin:0 0 1.6rem;font-size:clamp(1.25rem,1.9vw,1.5rem);line-height:1.4;letter-spacing:-.01em;color:var(--fg);text-wrap:pretty}
+.know{margin:0;font-size:1.0625rem;line-height:1.5;color:var(--muted)}.know a{display:inline-block;padding:.55rem 0;margin:-.55rem .9rem -.55rem 0;font-weight:600}
+main.staged>.in-short+.toc-rail{margin:0}.learn-head+main.staged{margin-top:0}
+.in-short h2{margin-top:0}
+@media(max-width:34rem){.learn-head .bar{gap:14px;font-size:15px}.learn-head .bar svg{height:12px}.learn-head .bar .name{padding:8px 9px}}
+@media(min-width:62rem){.learn-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.75fr);column-gap:clamp(3rem,6vw,6rem)}.learn-head .bar,.learn-head h1{grid-column:1/-1}.learn-say{grid-column:2;max-width:42rem}}
+/* the parts are chapters, the steps carry the color of the game */
+.learn .part{margin:clamp(4rem,7vw,5.5rem) 0 0;padding-top:1.1rem;border-top:3px solid var(--fg);font-size:1.0625rem;font-weight:650;color:var(--link)}
+.learn .part span{display:block;margin:.1rem 0 0;font-size:clamp(1.9rem,4vw,2.75rem);font-weight:800;letter-spacing:-.035em;line-height:1.08;color:var(--fg);text-wrap:balance}
+.learn .part+h2{margin-top:2.2rem;padding-top:0;border-top:0}
+.learn h2 .self:has(.step){display:block;position:relative;padding-left:2.05em;min-height:1.55em;padding-top:.2em}
+.learn h2 .step{position:absolute;left:0;top:0;width:1.55em;height:1.55em;margin:0;border-radius:.3rem;font-size:1em;background:linear-gradient(100deg,var(--a,var(--fg)),var(--b,var(--fg)));color:var(--ink,var(--bg))}
+.learn ol.big li{padding-left:2rem;margin-bottom:.85rem;font-size:1.125rem;line-height:1.5}
+.learn ol.big li::before{top:0;width:auto;height:auto;border:0;border-radius:0;font:750 1.125rem/1.5 Archivo,Arial,sans-serif;color:var(--link)}
+.learn .word{font-size:1.0625rem;border-left-width:3px}.learn .word b:first-child{font-size:1rem}
+.learn details.check{border:0;border-radius:0;box-shadow:none;background:var(--tint,color-mix(in srgb,var(--fg) 6%,transparent));padding:0 1.15rem}
+.learn details.check summary{font-size:1.0625rem;line-height:1.45;padding:.95rem 0}.learn details.check[open]{padding-bottom:1.1rem}.learn details.check[open] summary{margin:0}
+.learn .try{border:2px solid var(--fg);border-radius:0;padding:1rem 1.15rem;font-size:1.0625rem}
+.learn .small{font-size:1rem}.learn details.more{padding:0}.learn details.more summary{font-size:1.0625rem;padding:.8rem 0}.learn details.more[open]{padding-bottom:.8rem}.learn details.more[open] summary{margin:0}
+.learn .meld>span:first-child:not(.cards),.learn .legend{font-size:1rem}
+.learn .beat>b:first-child{font-size:1rem}.learn .beat{border-top-style:solid}
+.learn dt{font-size:1.0625rem}
+.learn-next{margin-top:clamp(4rem,7vw,5.5rem);padding-top:1.4rem;border-top:3px solid var(--fg)}
+.learn-next h2{font-size:clamp(1.9rem,4vw,2.75rem);font-weight:800;letter-spacing:-.035em;line-height:1.05;margin:0 0 .8rem}
+.learn-next p{font-size:1.125rem;line-height:1.55}
+.learn-next .ways{display:flex;flex-wrap:wrap;gap:.7rem;margin:1.4rem 0 0}
+.learn-next .ways a{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:52px;padding:.7rem 1.35rem;border:2px solid var(--fg);color:var(--fg);font-weight:650;line-height:1.2;text-decoration:none}
+.learn-next .ways .go-learn{border-color:transparent;background:linear-gradient(100deg,var(--a,var(--fg)),var(--b,var(--fg))) border-box;color:var(--ink,var(--bg))}
+.learn-next .ways a:hover{text-decoration:underline;text-underline-offset:.2em}
+@media print{.learn-head .bar a:not(.name),.know,.learn-next .ways{display:none}.learn-head .bar .name{background:none;color:#000;padding:0}.learn-head h1{font-size:2rem}.learn-head{margin:0}}
+.learn dd a{white-space:nowrap}.learn .suits li{border-radius:0}
+
+/* ---- Front page from tablets up: a narrower page, each game in its own box, two in a row ---- */
+@media(min-width:62rem){:root:has(.six){--edge:max(4rem,calc(50vw - 30rem))}}
+@media(min-width:48rem){
+.six{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem}
+.six li{border:1px solid var(--rule);background:var(--surface)}
+.six li{padding:1.5rem 1.6rem 1rem;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto 1fr;gap:.9rem}
+.six .of img{width:6.4rem}
+.six .say{font-size:clamp(2.1rem,3.7vw,2.7rem);line-height:1;min-height:2em;max-width:8.4em}
+.six .more{grid-column:1;grid-row:auto;display:flex;flex-direction:column}
+.six .hook{font-size:1.0625rem;margin-bottom:.8rem}
+.six dl{margin-bottom:.2rem}.six :is(dt,dd,.facts){font-size:.9375rem}
+.six .to{margin:auto 0 0;padding-top:.5rem}.six .learn{font-size:1rem}
+}
+
+/* Grapplin: one sentence for two players */
+.stage .bit{transform-origin:0 0}
+.stage .foot .do{display:block;font-weight:700}
+.ends .span{flex:none;width:calc(100%*var(--n)/13);display:flex;justify-content:space-between}.ends .is-trump{font-weight:700;color:var(--fg)}
+.cap{margin-bottom:.4rem}
+@media(max-width:23rem){.ends{font-size:.8rem;gap:.4rem}}
+.pc .lesser{font-size:.85em;font-weight:400}.pc .greater{font-size:1.5em}
+/* The other player's moment: the same opening, gone dark */
+.stage.theirs{--ink:#fff}.stage.theirs::before{background:color-mix(in srgb,var(--a) 24%,#000)}.stage.theirs.done .ways .go-learn{color:#000}
+/* Peelin and Grapplin are played with cards, set in the same type */
+:is(.g-peelin,.g-grapplin,.g-knocklin).stage .act{display:flex;flex-direction:column;justify-content:space-between;touch-action:manipulation}
+:is(.g-peelin,.g-grapplin,.g-knocklin).stage .act>.txt{flex:none}.stage:is(.g-peelin,.g-knocklin) .act>.txt,.stage.g-grapplin .txt:not(.mine){font-size:min(10.6vw,9.5svh,5.6rem)}
+.duel{--q:min(34vw,19svh,15rem);display:flex;align-items:baseline;margin:0;font-weight:800;line-height:.8;letter-spacing:-.04em;white-space:nowrap}
+.stage .c{display:inline-block;transform-origin:0 0}
+@keyframes free{0%,55%,100%{translate:0 0}72%{translate:0 -.06em}}
+.duel{position:relative;justify-content:space-between;padding-bottom:calc(var(--q)*.06)}.duel .u{font-size:var(--q);display:flex;gap:.06em}.duel .m{font-size:calc(var(--q)*.62);display:flex;gap:.16em}.duel .t{font-size:calc(var(--q)*.62)}.duel .won{position:absolute;left:0;bottom:calc(var(--q)*.06)}
+.duel.low .u:not(.won){font-size:calc(var(--q)*.55)}.duel.low .m{font-size:var(--q)}.duel .m .c:not(.key){opacity:.55}.stage.on .duel .key{animation:free 1.1s .5s infinite}
+.stage.g-grapplin .mine{color:var(--b)}.stage.g-grapplin.on .mine{color:#fff}
+@media(prefers-reduced-motion:reduce){.duel .c{animation:none!important}}
+/* in Peelin yellow leaves no room for white: the other player's cards are the coloured ones */
+.g-peelin .u:not(.mine){color:#a33a00}.g-peelin .duel .m{gap:.13em;align-items:baseline}.g-peelin .m .queen{font-size:1.35em;opacity:1!important}
+.nb{white-space:nowrap}
+@media(prefers-color-scheme:dark){.stage.g-peelin:not(.on) .u:not(.mine){color:var(--b)}}
+/* small words over the big numbers */
+.duel{gap:1.1rem}.duel .u,.duel .m{position:relative}.duel .won{position:absolute;z-index:2}.duel [data-l]:not([data-l=""])::before{content:attr(data-l);position:absolute;left:0;bottom:calc(100% + 6px);font-size:1rem;font-weight:600;line-height:1.2;letter-spacing:0;opacity:.8}.duel .m[data-l]::before{left:auto!important;right:0}
+.g-knocklin .duel .m .c,.sum .m .c{opacity:1!important}
+.stage .duel sup{font-size:.42em;line-height:0;vertical-align:.62em;margin-left:.02em;letter-spacing:0}
+.g-peelin .sum .u,.g-peelin .theirs .u{color:inherit!important}.stage.theirs .sum .u{color:#fff!important}
+/* where the card can go */
+.duel.place .m{gap:.3em}.duel.place .m .c{position:relative;opacity:1}.duel.place .m .c::before,.duel.place .m .c:last-child::after{content:"";position:absolute;left:-.2em;top:.08em;width:3px;height:.7em;background:currentColor;opacity:.55;animation:free 1.1s infinite}.duel.place .m .c:last-child::after{left:auto;right:-.2em}
+/* Knocklin: what lies on the table is on a tile, yours light and theirs dark */
+.greed{align-items:flex-end}.greed .u{line-height:.8}.greed .m{display:grid;grid-template-columns:auto auto;justify-items:end;font-size:calc(var(--q)*.34);gap:.22em .3em}
+.greed .g{display:flex;gap:.06em;padding:.2em .16em;border-radius:.14em;cursor:pointer}.greed .laid{background:#fff;color:#6a2be6}.greed .op{color:#1c0f38}.greed .laid.op{background:#1c0f38;color:#fff}.greed .laid.op .c{color:#fff}
+@media(min-width:900px){.greed .m{display:flex;align-items:flex-end}}
+/* Grapplin: their play and the table above your hand on a phone, everything in one line on a laptop */
+.clash{display:grid;grid-template-columns:auto auto;grid-template-areas:"u t" "m m";grid-template-rows:minmax(calc(var(--q)*.9),auto) auto;gap:calc(var(--q)*.24) 1.1rem;align-items:end}
+.clash .u{grid-area:u;justify-self:start}.clash .t{grid-area:t;justify-self:end;position:relative;display:flex;gap:.16em;font-size:calc(var(--q)*.55)}.clash .m{grid-area:m;justify-self:end;font-size:calc(var(--q)*.68)}
+.clash .won{left:0;top:0;bottom:auto}.clash .t .c:not(.key){opacity:.45}.clash .t[data-l]::before{left:auto!important;right:0}
+@media(min-width:900px){.clash{grid-template-columns:auto 1fr auto;grid-template-areas:"u t m";grid-template-rows:auto;gap:1.1rem 2.5rem;min-height:calc(var(--q)*.86)}.clash .t{justify-self:center}.clash .won{top:auto;bottom:calc(var(--q)*.06)}}
+/* Dopplin: your hand on the left, the play on the right */
+.g-dopplin.stage .act{display:flex;flex-direction:column;justify-content:space-between}.g-dopplin .act>.txt{flex:none}
+.shed{min-height:calc(var(--q)*.95);align-items:flex-end}.shed .m{gap:.1em}.shed .m .c{opacity:1!important;animation:none!important}.shed .u{justify-content:flex-end;margin-left:auto}.shed .u::before{left:auto!important;right:0;white-space:nowrap}
+.stage.g-dopplin.on .mine{color:#fff}.duel small{font-size:.72em}
+/* The filter over the games: plain words, the chosen one black and underlined */
+.filter{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 1.35rem;margin:.2rem 0 1.4rem}
+.filter label{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;border-radius:0;background:none!important;color:var(--muted)!important;font:650 1.1875rem/1.2 Archivo,Arial,sans-serif;letter-spacing:-.01em;white-space:nowrap;cursor:pointer;text-decoration:underline transparent 3px;text-underline-offset:.32em}
+.filter label:hover{color:var(--fg)!important}.filter input:checked+label{color:var(--fg)!important;text-decoration-color:currentColor}
+.filter input:focus-visible+label{outline:3px solid var(--fg);outline-offset:1px}
+.filter-gap{display:none}
+
+.g-yuklin,body[data-g=yuklin]{--a:#ff3532;--b:#ff8e4c;--ink:#180000}
+
+/* ---- Front page around the games: as sure of itself as they are ---- */
+.hero .signature+h1{font-size:clamp(2.5rem,6.4vw,4.6rem);font-weight:800;line-height:.98;letter-spacing:-.045em;max-width:13em;margin:0 0 1.1rem}
+.hero .intro{font-size:1.1875rem;color:var(--fg)}
+#games>.section-label{font-size:clamp(1.9rem,4.4vw,3.2rem);font-weight:800;letter-spacing:-.042em;line-height:1;color:var(--fg);margin:0 0 .5rem}
+.hero~main .about h2{font-size:clamp(2.2rem,4.6vw,3.3rem);font-weight:800;letter-spacing:-.042em;line-height:.98;hyphens:none;overflow-wrap:normal}
+.hero~main>.about{border-top:0!important}.hero~main>.others{border-top:3px solid var(--fg)!important}
+.hero~main .others li.other h3{font-size:clamp(1.6rem,2.5vw,1.95rem);font-weight:800;letter-spacing:-.035em;line-height:1.05;margin:.1rem 0 .6rem}
+.hero~main .others li.other h3 a{text-decoration-thickness:3px;text-underline-offset:.14em}
+#about{position:relative;color:#fff;--fg:#fff;--muted:#c9c5bf;--link:#fff;--rule:#555;isolation:isolate;margin:0 0 clamp(2.6rem,5vw,4.4rem)!important}
+#about::before{content:"";position:absolute;z-index:-1;inset:0 calc(50% - 50vw);background:#1c1b1a}
+#about .lead{font-size:clamp(1.9rem,4vw,3rem)!important;font-weight:800;line-height:1.04!important;letter-spacing:-.04em;margin:0 0 1.6rem!important;text-wrap:balance}
+#about a{color:#fff}
+.hero~main>form.newsletter{border-top:0}
+.hero~main>form.newsletter label{font-size:clamp(1.6rem,2.5vw,1.95rem);font-weight:800;letter-spacing:-.035em;line-height:1.05}
+/* in the dark the type steps back instead of glowing: warm grey words, thin lines, no black band */
+@media(prefers-color-scheme:dark){.hero~main>:is(.others,.about,.newsletter){--fg:#c9c0b0;--muted:#918a7e;--link:#c9c0b0;--rule:#34312d;color:#aaa294}
+.hero~main>.others{border-top:1px solid var(--rule)!important}.hero~main>:is(.others,.about) :is(h2,h3,h3 a){color:var(--fg)}.hero~main .others li.other h3 a{text-decoration-thickness:1px;text-decoration-color:#6d665b}
+.hero~main>:is(.others,.about) :is(p,li) a{color:var(--fg);text-decoration-color:#6d665b}#about{--fg:#c9c0b0;--muted:#918a7e;--link:#c9c0b0;--rule:#34312d;color:#aaa294}#about::before{background:#1f1d1b}#about :is(h2,h3,a,.lead){color:#c9c0b0}
+.hero~main>.newsletter button{background:#c9c0b0}}
+@media print{#about,#about a{color:#000}#about::before{display:none}}
+
+/* Dopplin: two hands across the table, and the promise between them */
+.stage.g-dopplin .act{display:flex;flex-direction:column;justify-content:space-between}
+.g-dopplin .cn{margin:.4rem 0 0;font-size:1.375rem;font-weight:700;letter-spacing:-.02em;line-height:1.15}
+@media(max-width:55.99rem){.stage.g-dopplin{min-height:648px}}
+.fan{flex:none;position:relative;height:calc(var(--h) + var(--sag))}
+.fan i{position:absolute;left:calc(50% - var(--h)*.34);width:calc(var(--h)*.68);height:var(--h);box-sizing:border-box;border:1.5px solid var(--bg);border-radius:calc(var(--h)*.07);font-style:normal;background:color-mix(in oklab,var(--b) calc(var(--n,.5)*100%),var(--a));color:#170222;transition:transform .5s cubic-bezier(.3,1.2,.4,1),opacity .35s,background-color .4s,border-color .4s}
+.fan.op i{bottom:0;transform-origin:50% calc(var(--r)*-1)}.fan.me i{top:0;transform-origin:50% calc(var(--h) + var(--r))}
+.fan i.gone{opacity:0}.fan i.slot{background:none!important;border:1.5px solid currentColor!important;color:inherit;opacity:.16;transition:none}.fan i b{position:absolute;left:.22em;top:.2em;font-size:calc(var(--h)*.25);font-weight:800;line-height:.9;letter-spacing:-.04em;text-align:center}
+.stage.on .fan.op i{background:var(--ink);border-color:#c07bb0}.stage.on .fan.me i{background:#fff;border-color:var(--ink)}
+.stage.on .fan.me i[data-c="♥"]{color:#e0133c}
+.lab{flex:none;display:flex;justify-content:space-between;gap:1rem;margin:0;font-size:1rem;font-weight:600;line-height:1.3}.lab b{font-weight:750;white-space:nowrap}
+@media(min-width:56rem){.stage.g-dopplin .act:has(.fan){display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);grid-template-rows:auto auto 1fr auto auto;column-gap:3rem}.g-dopplin .act>.top{grid-column:1;grid-row:1/6;align-self:start}.g-dopplin .act>:is(.fan,.lab){grid-column:2}.lab.me{grid-row:4}.fan.me{grid-row:5}}
+@media(prefers-reduced-motion:reduce){.fan i{transition:none}}
+.hero~main>#games+script~.others:not(.others~.others){margin-top:clamp(2.6rem,5vw,4.4rem)}
+@media(max-width:34rem){.g-dopplin .cn{font-size:1.25rem}}@media(max-width:22rem){.g-dopplin .cn{font-size:1.0625rem}.lab{font-size:.9375rem}}
+#about .lead{padding:0;border:0;min-height:0}
+@media(max-width:22rem){.stage:is(.g-dopplin,.g-jugglin,.g-grapplin) .foot p{font-size:15px}}
+body[data-g=yuklin]{--c:#c4201c}@media(prefers-color-scheme:dark){body[data-g=yuklin]{--c:#ff8a70}}
+
+/* Jugglin's moments: the trick on the left, what it pays on the right */
+.g-jugglin.stage .act:has(.trick){display:flex;flex-direction:column;justify-content:space-between;cursor:pointer}
+.trick{align-items:flex-end;margin-bottom:.6rem}.trick .u{gap:.2em;font-size:calc(var(--q)*.8)}.trick .m{font-size:calc(var(--q)*.8)}.trick .c{opacity:1!important;transition:opacity .4s,translate .4s cubic-bezier(.3,1.5,.4,1),rotate .4s}
+.trick .pays{opacity:.5!important;rotate:7deg}.trick .wins{translate:0 -.1em}
+.g-jugglin .chip{position:absolute;z-index:3;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 4px #06221d}
+
+/* The front page below the games. One color marks what I changed: my own games in the
+   headline, the variants, and the word that tips over. Traditional games have none of it. */
+:root{--hand:#ff8fd0;--hand-ink:#14110f}
+.hero h1 .mine{color:#d91c82}
+.hero~main>:is(#other-games,#traditional-games,#about){--w:min(72rem,100vw - 2.1rem);display:block!important;position:relative;isolation:isolate;box-sizing:border-box;width:var(--w);max-width:none;margin:0 0 0 calc(50% - var(--w)/2)!important;padding:clamp(2.4rem,5vw,4.2rem) 0!important;border:0!important}
+/* the newsletter and the footer start on the same left edge */
+@media screen{.hero~main>:is(form.newsletter,.newsletter-done,.feedback),.hero~.site-footer{--w:min(72rem,100vw - 2.1rem);box-sizing:border-box;width:var(--w);max-width:none;margin-left:calc(50% - var(--w)/2)}}
+.hero~main>#other-games{margin-top:clamp(2.6rem,5vw,4.4rem)!important}
+.hero~main>:is(#other-games,#traditional-games,#about)::before{content:"";position:absolute;z-index:-1;inset:0 calc(50% - 50vw);background:var(--band,var(--bg))}
+.hero~main>:is(#other-games,#traditional-games,#about)>h2{font-size:1.25rem;letter-spacing:-.02em;line-height:1.2;margin:0 0 .25rem}
+.hero~main>.others>.section-intro{max-width:36rem;margin:0 0 1.6rem}
+.hero~main>.others>.others-list{display:block!important}
+.hero~main>.others .others-list li.other{border-top:var(--line)!important;padding:.9rem 0 2rem!important}
+.hero~main>.others li.other:last-child{padding-bottom:0!important}
+.hero~main>.others li.other .kicker{font-weight:700;margin:0 0 .9rem}
+.hero~main>.others li.other h3{container-type:inline-size;width:min(68%,21rem);font-size:1rem;line-height:1;margin:0 0 1.2rem;hyphens:none}
+.hero~main>.others li.other h3 a{display:block;text-decoration:none;color:inherit}
+.hero~main>.others li.other p:not(.kicker){max-width:38rem;font-weight:500}
+.hero~main>.others li.other .to{font-weight:700!important;margin:.7rem 0 0}
+#other-games{--band:var(--hand);--line:3px solid var(--hand-ink);color:var(--hand-ink)!important}
+.hero~main>#other-games :is(h2,h3,h3 a,p,p a,li a,.kicker,.kicker a,.size,small){color:var(--hand-ink);text-decoration-color:currentColor}
+#other-games .chips a{background:none;border:2px solid var(--hand-ink)}.hero~main>#other-games .chips .tag{background:var(--hand-ink);color:var(--hand)}
+#other-games h3 a>span{display:block;font-weight:800}
+#other-games :is(h3 a,.to a,.chips a):focus-visible{outline:3px solid var(--hand-ink);outline-offset:4px}
+/* a podium, the second word on top */
+.act-podium{display:grid!important;grid-template-columns:1fr 1.25fr 1.25fr;gap:clamp(4px,.9cqw,10px);align-items:end;font-size:9.4cqw;text-align:center;letter-spacing:-.05em;overflow:clip;padding-top:.1em}
+.act-podium>span{display:block}.act-podium b{display:block;font-weight:800;line-height:1;margin-bottom:.1em}
+.act-podium i{display:block;height:1.75em;padding-top:.1em;box-sizing:border-box;background:var(--hand-ink);color:var(--hand);font-size:1.75em;line-height:1;font-style:normal}
+.act-podium>span:nth-child(1) i{height:1.6em}.act-podium>span:nth-child(2) i{height:2.3em}.act-podium>span:nth-child(3) i{height:1.15em}
+/* strips cut out of the letters */
+@property --cut{syntax:"<length>";inherits:false;initial-value:0px}
+.act-stripped{--cut:.048em;font-size:29cqw;line-height:.86;letter-spacing:-.055em;padding-bottom:.17em;margin-bottom:-.12em;-webkit-mask:repeating-linear-gradient(177deg,#000 0 calc(.258em - var(--cut)),transparent calc(.258em - var(--cut)) .258em);mask:repeating-linear-gradient(177deg,#000 0 calc(.258em - var(--cut)),transparent calc(.258em - var(--cut)) .258em)}
+/* a bit more with every letter */
+.act-growing{font-size:17.3cqw;letter-spacing:-.05em}.act-growing>span{display:block;white-space:nowrap;line-height:.98}
+.act-growing i{display:inline-block;font-style:normal;font-size:calc(1em*(.45 + 1.25*var(--n)));line-height:.86;transform-origin:0 82%}
+/* a crossword, already drawn */
+.act-crossword{--c:14cqw;display:grid!important;grid-auto-columns:var(--c);grid-auto-rows:var(--c);padding:0 3px 3px 0}
+.act-crossword i{display:flex;align-items:center;justify-content:center;font-size:calc(var(--c)*.78);line-height:1;font-style:normal;border:3px solid var(--hand-ink);margin:0 -3px -3px 0}.act-crossword b{font-weight:800}
+/* names I left alone */
+#traditional-games{--line:1px solid color-mix(in srgb,var(--fg) 30%,transparent)}
+#traditional-games .orig{display:block;font-weight:900;font-size:19.4cqw;line-height:.92;letter-spacing:-.035em}
+#traditional-games .orig[lang=zh]{font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC","Noto Sans SC","WenQuanYi Zen Hei",sans-serif;letter-spacing:0;line-height:1.1;font-size:min(98cqw/var(--len),5rem)}
+#traditional-games .en{display:block;font-size:1.35rem;font-weight:800;letter-spacing:-.03em;line-height:1.1;margin-top:.5rem;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.16em}
+#traditional-games .orig:last-child{text-decoration:none}
+#about{--band:#1c1b1a;color:#d3ccbf!important}
+.hero~main>#about :is(h2,h3,.lead,.posts a){color:#f6f2ea}
+.hero~main>#about .lead{font-size:clamp(2rem,10.4vw,3rem)!important;font-weight:800;line-height:.92!important;letter-spacing:-.058em;margin:.5rem 0 clamp(2rem,4vw,3.2rem)!important;max-width:none}
+.hero~main>#about .lead .tips{display:inline-block;color:var(--hand);transform:rotate(7deg);transform-origin:0 80%;margin:.1em 0 .5em}
+.hero~main>#about>p:not(.lead){max-width:38rem}.hero~main>#about>.posts{max-width:38rem;margin-top:2.4rem}
+/* two in a row from tablets up, with every name about the same height */
+@media(min-width:48rem){.hero~main>.others>.others-list{display:grid!important;grid-template-columns:1fr 1fr;gap:clamp(2.2rem,4vw,3.2rem) clamp(1.8rem,4vw,3.4rem)}
+.hero~main>.others .others-list li.other{padding-bottom:0!important}
+.hero~main>.others li.other h3{width:min(100%,21rem)}#other-games h3,#traditional-games h3{min-height:16.2rem;display:flex;align-items:flex-end}#traditional-games h3{min-height:9.6rem}#other-games h3 a,#traditional-games h3 a{width:100%}
+.hero~main>#about .lead{font-size:clamp(3rem,5.6vw,4.6rem)!important;max-width:58rem}#about>h2{margin:0}}
+/* each variant's name does it once, when you get there */
+@media(prefers-reduced-motion:no-preference){
+.wait *{transition:none!important}
+.wait .act-podium>span{transform:translateY(102%)}.act-podium>span{transition:transform .7s cubic-bezier(.2,1.2,.35,1)}.act-podium>span:nth-child(3){transition-delay:.15s}.act-podium>span:nth-child(1){transition-delay:.5s}.act-podium>span:nth-child(2){transition-delay:.95s}
+.wait .act-stripped{--cut:0px}.act-stripped{transition:--cut .9s cubic-bezier(.3,.9,.3,1) .25s}
+.wait .act-growing i{transform:scale(calc(.45/(.45 + 1.25*var(--n))))}.act-growing i{transition:transform .5s cubic-bezier(.3,1.5,.4,1) calc(var(--n)*1.1s)}
+.wait .act-crossword b{opacity:0;transform:scale(1.5)}.act-crossword b{transition:opacity .2s,transform .3s cubic-bezier(.3,1.5,.4,1);transition-delay:calc(var(--n)*90ms)}
+.wait .tips{transform:none!important}.tips{transition:transform 1s cubic-bezier(.35,1.9,.45,1) .5s}}
+@media(prefers-color-scheme:dark){.hero h1 .mine{color:var(--hand)}
+.hero~main>#traditional-games{--fg:#f6f2ea;--muted:#a79f92;color:#d3ccbf}
+#about{--band:#1f1d1b}.hero~main>form.newsletter label{color:#f6f2ea}}
+@media print{.hero~main>:is(#other-games,#about)::before{display:none}.hero~main>:is(#other-games,#about) *{color:#000!important}}
+/* a score: both numbers count the same */
+.g-grapplin .sum .m{font-size:var(--q)!important}
